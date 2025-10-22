@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spelling Bee Practice</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(12px, 2.5vw, 24px);
+      transition: background-color 0.3s, color 0.3s;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Fallback title color always visible */
+    h1 {
+      font-size: 2.4em;
+      text-align: center;
+      color: var(--title-color); /* fallback if gradient-clip is unsupported */
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    /* Fancy gradient text only when class is present */
+    .fancy-title {
+      background: linear-gradient(90deg, #ff4d4d, #ff9900);
+      background-size: 100% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+      display: inline-block; /* ensures clip applies correctly */
+    }
+    body.dark .fancy-title {
+      /* Use background-image so we don't reset background-clip */
+      background-image: linear-gradient(90deg, #ff6666, #ffaa33);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.15);
+    }
+
+    .controls {
+      margin-top: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    /* Keep speed value from shifting layout when digits change */
+    #speedValue {
+      display: inline-block;
+      width: 4ch; /* fits values like 0.9x / 1.5x */
+      text-align: center;
+      font-variant-numeric: tabular-nums; /* fixed-width numerals where supported */
+      transition: width 0.25s ease; /* smooth if ever resized */
+      font-size: clamp(14px, 2.6vw, 16px);
+    }
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
+      gap: clamp(8px, 2vw, 16px);
+      width: 100%;
+      max-width: 900px;
+      margin-top: 10px;
+      padding: 0 clamp(4px, 2vw, 12px);
+      box-sizing: border-box;
+    }
+    .word-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      padding: clamp(8px, 2.2vw, 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.3s;
+    }
+    button {
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      border-radius: 10px;
+      padding: clamp(10px, 2.4vw, 14px) clamp(12px, 3vw, 18px);
+      font-size: clamp(14px, 2.6vw, 16px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      min-height: 44px; /* touch target */
+      min-width: 44px;  /* touch target */
+    }
+    button:hover {
+      background-color: var(--button-hover);
+    }
+    .word-label {
+      font-size: clamp(16px, 3.2vw, 20px);
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    :root {
+      --bg-color: #f8f8f8;
+      --text-color: #333;
+      --title-color: #b00;
+      --card-bg: #fff;
+      --button-bg: #ffcc00;
+      --button-hover: #ff9900;
+      --button-text: #000;
+    }
+    body.dark {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --title-color: #ff4444; /* fallback solid color on dark */
+      --card-bg: #1e1e1e;
+      --button-bg: #333;
+      --button-hover: #555;
+      --button-text: #fff;
+    }
+  /* Range input sizing */
+    input[type="range"] { width: clamp(140px, 30vw, 220px); }
+
+    /* Mobile-first tweaks */
+    @media (max-width: 480px) {
+      h1 { font-size: 2em; }
+      .controls { gap: 8px; }
+    }
+
+    /* Large screens */
+    @media (min-width: 1024px) {
+      h1 { font-size: 2.8em; }
+      .word-grid { max-width: 1000px; }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="pageTitle">Spelling Bee – First Round</h1>
+  <p id="pageDescription">Click a button to hear the pronunciation or the spelling of each word.</p>
+
+  <div class="controls">
+    <label for="speed" id="speedLabel">🔈 Spelling speed:</label>
+    <input type="range" id="speed" min="0.5" max="1.5" value="1" step="0.1">
+    <span id="speedValue">1x</span>
+
+    <button id="themeToggle">🌙 Dark Mode</button>
+    <button id="langToggle">🌐 Language: EN</button>
+  </div>
+
+  <div class="word-grid" id="wordGrid"></div>
+
+  <script>
+    const words = [
+      'father','mother','brother','sister','grandmother','grandfather','cousin','adult','child','teenager','elder','hair','skin','eyes','aunt','uncle','bathroom','bedroom','kitchen','living room','family','nickname','routine','breakfast','floor','clothes','toys','shower','morning','afternoon'
+    ];
+
+    const grid = document.getElementById('wordGrid');
+    const speedInput = document.getElementById('speed');
+    const speedValue = document.getElementById('speedValue');
+    const themeToggle = document.getElementById('themeToggle');
+    const langToggle = document.getElementById('langToggle');
+    const title = document.getElementById('pageTitle');
+    const description = document.getElementById('pageDescription');
+    const speedLabel = document.getElementById('speedLabel');
+
+    let currentLang = 'en';
+
+    // Apply gradient title only if browser supports background-clip:text
+    (function ensureFancyTitle(){
+      const test = document.createElement('div');
+      const supports = 'webkitBackgroundClip' in test.style || 'backgroundClip' in test.style;
+      if (supports) title.classList.add('fancy-title');
+    })();
+
+    const translations = {
+      'en': {
+        title: 'Spelling Bee – First Round',
+        desc: 'Click a button to hear the pronunciation or the spelling of each word.',
+        speed: '🔈 Spelling speed:',
+        say: '🔊 Say',
+        spell: '🅰️ Spell',
+        themeDark: '🌙 Dark Mode',
+        themeLight: '☀️ Light Mode',
+        lang: '🌐 Language: EN'
+      },
+      'pt': {
+        title: 'Soletrando – Primeira Rodada',
+        desc: 'Clique em um botão para ouvir a pronúncia ou para soletrar cada palavra.',
+        speed: '🔈 Velocidade da soletração:',
+        say: '🔊 Falar',
+        spell: '🅰️ Soletrar',
+        themeDark: '🌙 Tema Escuro',
+        themeLight: '☀️ Tema Claro',
+        lang: '🌐 Idioma: PT-BR'
+      }
+    };
+
+    speedInput.addEventListener('input', () => {
+      speedValue.textContent = speedInput.value + 'x';
+      // width is fixed to 4ch via CSS to avoid layout jump
+    });
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const langSet = translations[currentLang];
+      themeToggle.textContent = document.body.classList.contains('dark') ? langSet.themeLight : langSet.themeDark;
+    });
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'pt' : 'en';
+      const langSet = translations[currentLang];
+      title.textContent = langSet.title;
+      description.textContent = langSet.desc;
+      speedLabel.textContent = langSet.speed;
+      themeToggle.textContent = document.body.classList.contains('dark') ? langSet.themeLight : langSet.themeDark;
+      langToggle.textContent = langSet.lang;
+
+      document.querySelectorAll('.btn-say').forEach(btn => btn.textContent = langSet.say);
+      document.querySelectorAll('.btn-spell').forEach(btn => btn.textContent = langSet.spell);
+    });
+
+    function speak(text, rate=1, lang='en-US') {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = rate;
+      speechSynthesis.speak(utter);
+    }
+
+    words.forEach(word => {
+      const card = document.createElement('div');
+      card.className = 'word-card';
+
+      const label = document.createElement('div');
+      label.className = 'word-label';
+      label.textContent = word;
+
+      const btnSay = document.createElement('button');
+      btnSay.className = 'btn-say';
+      btnSay.textContent = translations.en.say;
+      btnSay.onclick = () => speak(word);
+
+      const btnSpell = document.createElement('button');
+      btnSpell.className = 'btn-spell';
+      btnSpell.textContent = translations.en.spell;
+      btnSpell.onclick = () => {
+        const letters = word.replace(/ /g, '').split('').join(', ');
+        const rate = parseFloat(speedInput.value);
+        speak(letters, rate);
+      };
+
+      card.appendChild(label);
+      card.appendChild(btnSay);
+      card.appendChild(btnSpell);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
