@@ -180,12 +180,31 @@
 
     let currentLang = 'en';
 
-    // Apply gradient title only if browser supports background-clip:text
-    (function ensureFancyTitle(){
-      const test = document.createElement('div');
-      const supports = 'webkitBackgroundClip' in test.style || 'backgroundClip' in test.style;
-      if (supports) title.classList.add('fancy-title');
-    })();
+    // ---- Voice selection: force ENGLISH voice ----
+    let englishVoice = null;
+
+    function pickEnglishVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+      // Preferred order
+      const prefs = ['en-US', 'en-GB', 'en-CA', 'en-AU', 'en'];
+      for (const pref of prefs) {
+        const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(pref.toLowerCase()));
+        if (v) return v;
+      }
+      // fallback: any voice whose name hints English
+      const hint = voices.find(v => /english/i.test(v.name));
+      return hint || null;
+    }
+
+    function refreshEnglishVoice() {
+      englishVoice = pickEnglishVoice();
+    }
+
+    // Some browsers load voices asynchronously
+    window.speechSynthesis.onvoiceschanged = refreshEnglishVoice;
+    // Try immediately as well
+    refreshEnglishVoice();
 
     const translations = {
       'en': {
@@ -234,11 +253,19 @@
       document.querySelectorAll('.btn-spell').forEach(btn => btn.textContent = langSet.spell);
     });
 
-    function speak(text, rate=1, lang='en-US') {
+    function speak(text, rate=1) {
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
+      // Always force English voice if available
+      if (!englishVoice) refreshEnglishVoice();
+      if (englishVoice) {
+        utter.voice = englishVoice;
+        utter.lang = englishVoice.lang || 'en-US';
+      } else {
+        // Fallback to explicit English locale
+        utter.lang = 'en-US';
+      }
       utter.rate = rate;
-      speechSynthesis.speak(utter);
+      window.speechSynthesis.speak(utter);
     }
 
     words.forEach(word => {
