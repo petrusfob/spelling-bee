@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+:root {
+  --bg-color: #f8f8f8;
+  --text-color: #333;
+  --title-color: #b00;
+  --card-bg: #fff;
+  --button-bg: #ffcc00;
+  --button-hover: #ff9900;
+  --button-text: #000;
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #f0f0f0;
+  --title-color: #ff4444; /* fallback title color on dark */
+  --card-bg: #1e1e1e;
+  --button-bg: #333;
+  --button-hover: #555;
+  --button-text: #fff;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(12px, 2.5vw, 24px);
+  transition: background-color 0.3s, color 0.3s;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* fallback sólido para o título: nunca some */
+h1 {
+  font-size: 2.4em;
+  text-align: center;
+  color: var(--title-color);
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+/* gradiente aplicado só quando o JS adiciona a classe */
+.fancy-title {
+  background-image: linear-gradient(90deg, #ff4d4d, #ff9900);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+  display: inline-block;
+}
+body.dark .fancy-title {
+  background-image: linear-gradient(90deg, #ff6666, #ffaa33);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.15);
+}
+
+/* ===========================
+   CONTROLES (alinhamento)
+   =========================== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;           /* mobile pode quebrar */
+  align-items: center;       /* centraliza verticalmente todos os itens */
+  gap: 10px;
+  justify-content: center;
+}
+
+/* A partir de 860px, tudo numa única linha */
+@media (min-width: 860px) {
+  .controls {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Mantém label “Voice:”, o <select> e “Force EN” alinhados ao slider */
+.voice-label,
+#voiceSelect,
+.force-en {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  flex: 0 0 auto;           /* não permite quebrar entre eles */
+  white-space: nowrap;      /* mantém “Voice:” e checkbox unidos ao select */
+}
+
+/* Deixa o <select> com altura compatível e alinhado ao slider/botões */
+#voiceSelect {
+  max-width: 280px;
+  font-size: clamp(12px, 2.4vw, 14px);
+  height: 32px;
+  line-height: 32px;
+  padding: 0 10px;
+  vertical-align: middle;
+}
+
+/* Força o slider a alinhar no eixo vertical dos demais */
+input[type="range"] {
+  width: clamp(140px, 30vw, 220px);
+  vertical-align: middle;
+  margin: 0;                /* evita empurrar a baseline */
+}
+
+/* Pequeno ajuste fino opcional para browsers específicos */
+@supports (position: relative) {
+  #voiceSelect { position: relative; top: -1px; } /* ajuste: 0 a -2px se quiser calibrar */
+}
+
+.force-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===========================
+   GRID DE PALAVRAS / CARTÕES
+   =========================== */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
+  gap: clamp(8px, 2vw, 16px);
+  width: 100%;
+  max-width: 900px;
+  margin-top: 10px;
+  padding: 0 clamp(4px, 2vw, 12px);
+  box-sizing: border-box;
+}
+
+.word-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  padding: clamp(8px, 2.2vw, 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.3s;
+}
+
+button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 10px;
+  padding: clamp(10px, 2.4vw, 14px) clamp(12px, 3vw, 18px);
+  font-size: clamp(14px, 2.6vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-height: 44px; /* alvo de toque */
+  min-width: 44px;  /* alvo de toque */
+}
+button:hover { background-color: var(--button-hover); }
+
+.word-label {
+  font-size: clamp(16px, 3.2vw, 20px);
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Valor de velocidade estável (sem pulo quando muda 1 → 1.1) */
+#speedValue {
+  display: inline-block;
+  width: 4ch; /* cabe 0.9x/1.5x */
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: width 0.25s ease;
+  font-size: clamp(14px, 2.6vw, 16px);
+  font-family: inherit;
+}
+
+/* ===========================
+   RESPONSIVIDADE / ACESSO
+   =========================== */
+@media (max-width: 480px) {
+  h1 { font-size: 2em; }
+  .controls { gap: 8px; }
+}
+
+@media (min-width: 1024px) {
+  h1 { font-size: 2.8em; }
+  .word-grid { max-width: 1000px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
