@@ -18,9 +18,11 @@
     <button id="themeToggle">🌙 Dark Mode</button>
     <button id="langToggle">🌐 Language: EN</button>
 
-    <label for="voiceSelect" class="voice-label">🗣️ Voice:</label>
-    <select id="voiceSelect" aria-label="English voice"></select>
-    <label class="force-en"><input type="checkbox" id="forceEN" checked> Force EN</label>
+    <!-- Agrupado: Voice + select (não quebra) -->
+    <div class="voice-block">
+      <span class="voice-label">🗣️ Voice:</span>
+      <select id="voiceSelect" aria-label="English female voice"></select>
+    </div>
   </div>
 
   <div class="word-grid" id="wordGrid"></div>

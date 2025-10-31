@@ -1,16 +1,17 @@
 document.addEventListener('DOMContentLoaded', function () {
+  /* ===== Palavras ===== */
   var words = [
-  // (30) primeira rodada
-  'father','mother','brother','sister','grandmother','grandfather','cousin','adult',
-  'child','teenager','elder','hair','skin','eyes','aunt','uncle','bathroom','bedroom',
-  'kitchen','living room','family','nickname','routine','breakfast','floor','clothes',
-  'toys','shower','morning','afternoon',
+    // First round (30)
+    'father','mother','brother','sister','grandmother','grandfather','cousin','adult',
+    'child','teenager','elder','hair','skin','eyes','aunt','uncle','bathroom','bedroom',
+    'kitchen','living room','family','nickname','routine','breakfast','floor','clothes',
+    'toys','shower','morning','afternoon',
+    // Second round (20 novas, sem repetir)
+    'evening','sport','sing','read','write','watch','listen','draw','balloon','helicopter',
+    'board game','boat','lorry','plane','robot','train','beach','countryside','mountains','city'
+  ];
 
-  // (20) novas da segunda rodada (sem repetir)
-  'evening','sport','sing','read','write','watch','listen','draw','balloon','helicopter',
-  'board game','boat','lorry','plane','robot','train','beach','countryside','mountains','city'
-];
-
+  /* ===== UI ===== */
   var grid = document.getElementById('wordGrid');
   var speedInput = document.getElementById('speed');
   var speedValue = document.getElementById('speedValue');
@@ -20,50 +21,18 @@ document.addEventListener('DOMContentLoaded', function () {
   var description = document.getElementById('pageDescription');
   var speedLabel = document.getElementById('speedLabel');
   var voiceSelect = document.getElementById('voiceSelect');
-  var forceEN = document.getElementById('forceEN');
 
   var currentLang = 'en';
   var englishVoice = null;
 
-  //API ALERT
-  function isProblematicBrowser() {
-  const ua = navigator.userAgent;
-  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-  const isOpera = ua.includes('OPR/') || ua.includes('Opera');
-  // Opera GX se identifica como OPR também
-  return isSafari || isOpera;
-}
-
-function maybeShowNotice() {
-  const notice = document.getElementById('envNotice');
-  const dismiss = document.getElementById('dismissNotice');
-  if (!notice) return;
-
-  const hasENVoices = (window.speechSynthesis.getVoices() || [])
-    .some(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-  
-  // Mostra aviso se for Safari/Opera OU se não houver vozes EN
-  if (isProblematicBrowser() || !hasENVoices) {
-    notice.hidden = false;
-  }
-
-  if (dismiss) dismiss.addEventListener('click', () => notice.hidden = true);
-}
-
-// Depois de carregar as vozes:
-ensureVoicesReady().then(() => {
-  populateVoiceSelect();
-  maybeShowNotice();
-});
-
-
-  // enable gradient title only if supported
+  // Título gradiente só se suportado
   try {
     if (window.CSS && (CSS.supports('-webkit-background-clip:text') || CSS.supports('background-clip:text'))) {
       title.classList.add('fancy-title');
     }
   } catch (e) {}
 
+  /* ===== Traduções ===== */
   var translations = {
     'en': {
       title: 'Spelling Bee – First Round',
@@ -87,52 +56,68 @@ ensureVoicesReady().then(() => {
     }
   };
 
-  function listEnglishVoices() {
+  /* ===== Vozes: apenas femininas en-US / en-GB ===== */
+  var FEMALE_US = ['aria','jenny','jessa','zira','michelle','samantha','victoria','google us english','natalie','luna'];
+  var FEMALE_GB = ['sonia','hazel','libby','serena','kate','google uk english female'];
+  var MALE_COMMON = ['guy','daniel','alex','george','christopher','david','brian','ryan','michael','stephen'];
+  function norm(s){ return (s||'').toLowerCase(); }
+
+  function listEnglishFemaleVoices() {
     var voices = window.speechSynthesis.getVoices() || [];
-    var en = voices.filter(function (v) {
-      return v.lang && v.lang.toLowerCase().indexOf('en') === 0;
-    });
-    en.sort(function (a, b) {
-      var la = a.lang || '', lb = b.lang || '';
-      var na = a.name || '', nb = b.name || '';
-      return la.localeCompare(lb) || na.localeCompare(nb);
-    });
-    return en;
+    var out = [];
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      var lang = norm(v.lang);
+      if (!(lang.startsWith('en-us') || lang.startsWith('en-gb'))) continue;
+
+      var name = norm(v.name);
+      var voiceURI = norm(v.voiceURI);
+
+      // Evita nomes masculinos comuns
+      var maleHit = MALE_COMMON.some(m => name.includes(m));
+      if (maleHit) continue;
+
+      var isUS = lang.startsWith('en-us');
+      var isGB = lang.startsWith('en-gb');
+
+      var allowUS = FEMALE_US.some(f => name.includes(f) || voiceURI.includes(f));
+      var allowGB = FEMALE_GB.some(f => name.includes(f) || voiceURI.includes(f));
+
+      if ((isUS && allowUS) || (isGB && allowGB) || name.includes('female') || voiceURI.includes('female')) {
+        out.push(v);
+      }
+    }
+    out.sort((a,b)=> (a.lang||'').localeCompare(b.lang||'') || (a.name||'').localeCompare(b.name||''));
+    return out;
   }
 
   function populateVoiceSelect() {
     if (!voiceSelect) return;
-    var enVoices = listEnglishVoices();
+    var enFemales = listEnglishFemaleVoices();
     voiceSelect.innerHTML = '';
 
-    if (enVoices.length === 0) {
-      var opt0 = document.createElement('option');
-      opt0.textContent = 'No English voice found';
-      opt0.disabled = true;
-      opt0.selected = true;
-      voiceSelect.appendChild(opt0);
+    if (enFemales.length === 0) {
+      var opt = document.createElement('option');
+      opt.textContent = 'No English female voice found';
+      opt.disabled = true;
+      opt.selected = true;
+      voiceSelect.appendChild(opt);
       voiceSelect.disabled = true;
       englishVoice = null;
       return;
     }
 
     voiceSelect.disabled = false;
-    for (var i = 0; i < enVoices.length; i++) {
-      var v = enVoices[i];
-      var opt = document.createElement('option');
-      opt.value = v.name;
-      opt.textContent = v.name + ' (' + v.lang + ')';
-      voiceSelect.appendChild(opt);
-    }
+    enFemales.forEach(v => {
+      var o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = v.name + ' (' + v.lang + ')';
+      voiceSelect.appendChild(o);
+    });
 
     var saved = localStorage.getItem('sb_voice');
-    if (saved) {
-      for (var j = 0; j < voiceSelect.options.length; j++) {
-        if (voiceSelect.options[j].value === saved) {
-          voiceSelect.value = saved;
-          break;
-        }
-      }
+    if (saved && [...voiceSelect.options].some(o => o.value === saved)) {
+      voiceSelect.value = saved;
     }
     selectEnglishVoice();
   }
@@ -142,33 +127,18 @@ ensureVoicesReady().then(() => {
     var want = (voiceSelect && !voiceSelect.disabled) ? voiceSelect.value : '';
     englishVoice = null;
 
-    if (want) {
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].name === want) { englishVoice = all[i]; break; }
-      }
-    }
+    if (want) englishVoice = all.find(v => v.name === want) || null;
+
     if (!englishVoice) {
-      var prefs = ['en-US','en-GB','en-CA','en-AU'];
-      for (var p = 0; p < prefs.length && !englishVoice; p++) {
-        for (var k = 0; k < all.length; k++) {
-          var v = all[k];
-          if (v.lang && v.lang.toLowerCase().indexOf(prefs[p].toLowerCase()) === 0) {
-            englishVoice = v; break;
-          }
-        }
-      }
+      var fem = listEnglishFemaleVoices();
+      englishVoice = fem.find(v => norm(v.lang).startsWith('en-us')) ||
+                     fem.find(v => norm(v.lang).startsWith('en-gb')) ||
+                     fem[0] || null;
     }
-    if (!englishVoice) {
-      for (var m = 0; m < all.length; m++) {
-        var vv = all[m];
-        if (vv.lang && vv.lang.toLowerCase().indexOf('en') === 0) { englishVoice = vv; break; }
-      }
-    }
-    if (englishVoice && voiceSelect && !voiceSelect.disabled) {
-      for (var z = 0; z < voiceSelect.options.length; z++) {
-        if (voiceSelect.options[z].value === englishVoice.name) {
-          voiceSelect.value = englishVoice.name; break;
-        }
+
+    if (englishVoice && voiceSelect && !voiceSelect.disabled && voiceSelect.value !== englishVoice.name) {
+      if ([...voiceSelect.options].some(o => o.value === englishVoice.name)) {
+        voiceSelect.value = englishVoice.name;
       }
     }
   }
@@ -190,9 +160,9 @@ ensureVoicesReady().then(() => {
   window.speechSynthesis.onvoiceschanged = function () {
     populateVoiceSelect();
   };
-
   ensureVoicesReady().then(populateVoiceSelect);
 
+  /* ===== Eventos UI ===== */
   speedInput.addEventListener('input', function () {
     speedValue.textContent = speedInput.value + 'x';
   });
@@ -212,36 +182,28 @@ ensureVoicesReady().then(() => {
     themeToggle.textContent = document.body.classList.contains('dark') ? langSet.themeLight : langSet.themeDark;
     langToggle.textContent = langSet.lang;
 
-    var sayBtns = document.querySelectorAll('.btn-say');
-    for (var i = 0; i < sayBtns.length; i++) sayBtns[i].textContent = langSet.say;
-    var spellBtns = document.querySelectorAll('.btn-spell');
-    for (var j = 0; j < spellBtns.length; j++) spellBtns[j].textContent = langSet.spell;
+    document.querySelectorAll('.btn-say').forEach(btn => btn.textContent = langSet.say);
+    document.querySelectorAll('.btn-spell').forEach(btn => btn.textContent = langSet.spell);
   });
 
   if (voiceSelect) voiceSelect.addEventListener('change', function () {
     localStorage.setItem('sb_voice', voiceSelect.value);
     selectEnglishVoice();
   });
-  if (forceEN) forceEN.addEventListener('change', function () {
-    localStorage.setItem('sb_force_en', forceEN.checked ? '1' : '0');
-  });
-  if (forceEN) forceEN.checked = localStorage.getItem('sb_force_en') !== '0';
 
+  /* ===== Falar ===== */
   function speak(text, rate) {
     rate = rate || 1;
     window.speechSynthesis.cancel();
     var utter = new SpeechSynthesisUtterance(text);
 
     selectEnglishVoice();
-    if (forceEN && forceEN.checked) {
-      if (englishVoice) {
-        utter.voice = englishVoice;
-        utter.lang = englishVoice.lang || 'en-US';
-      } else {
-        utter.lang = 'en-US';
-      }
+
+    // SEMPRE força EN com a voz feminina selecionada (sem checkbox na UI)
+    if (englishVoice) {
+      utter.voice = englishVoice;
+      utter.lang = englishVoice.lang || 'en-US';
     } else {
-      if (englishVoice) utter.voice = englishVoice;
       utter.lang = 'en-US';
     }
 
@@ -249,9 +211,8 @@ ensureVoicesReady().then(() => {
     window.speechSynthesis.speak(utter);
   }
 
-  // Build cards
-  for (var i = 0; i < words.length; i++) {
-    var word = words[i];
+  /* ===== Cards ===== */
+  words.forEach(function(word){
     var card = document.createElement('div');
     card.className = 'word-card';
 
@@ -263,23 +224,21 @@ ensureVoicesReady().then(() => {
     btnSay.className = 'btn-say';
     btnSay.setAttribute('aria-label', 'Say word');
     btnSay.textContent = translations.en.say;
-    btnSay.onclick = (function (w) { return function () { speak(w); }; })(word);
+    btnSay.onclick = function () { speak(word); };
 
     var btnSpell = document.createElement('button');
     btnSpell.className = 'btn-spell';
     btnSpell.setAttribute('aria-label', 'Spell word');
     btnSpell.textContent = translations.en.spell;
-    btnSpell.onclick = (function (w) {
-      return function () {
-        var letters = w.replace(/ /g, '').split('').join(', ');
-        var rate = parseFloat(speedInput.value);
-        speak(letters, rate);
-      };
-    })(word);
+    btnSpell.onclick = function () {
+      var letters = word.replace(/ /g, '').split('').join(', ');
+      var rate = parseFloat(speedInput.value);
+      speak(letters, rate);
+    };
 
     card.appendChild(label);
     card.appendChild(btnSay);
     card.appendChild(btnSpell);
     grid.appendChild(card);
-  }
+  });
 });
