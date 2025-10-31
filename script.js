@@ -1,7 +1,15 @@
 document.addEventListener('DOMContentLoaded', function () {
   var words = [
-    'father','mother','brother','sister','grandmother','grandfather','cousin','adult','child','teenager','elder','hair','skin','eyes','aunt','uncle','bathroom','bedroom','kitchen','living room','family','nickname','routine','breakfast','floor','clothes','toys','shower','morning','afternoon'
-  ];
+  // (30) primeira rodada
+  'father','mother','brother','sister','grandmother','grandfather','cousin','adult',
+  'child','teenager','elder','hair','skin','eyes','aunt','uncle','bathroom','bedroom',
+  'kitchen','living room','family','nickname','routine','breakfast','floor','clothes',
+  'toys','shower','morning','afternoon',
+
+  // (20) novas da segunda rodada (sem repetir)
+  'evening','sport','sing','read','write','watch','listen','draw','balloon','helicopter',
+  'board game','boat','lorry','plane','robot','train','beach','countryside','mountains','city'
+];
 
   var grid = document.getElementById('wordGrid');
   var speedInput = document.getElementById('speed');
@@ -16,6 +24,38 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var currentLang = 'en';
   var englishVoice = null;
+
+  //API ALERT
+  function isProblematicBrowser() {
+  const ua = navigator.userAgent;
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  const isOpera = ua.includes('OPR/') || ua.includes('Opera');
+  // Opera GX se identifica como OPR também
+  return isSafari || isOpera;
+}
+
+function maybeShowNotice() {
+  const notice = document.getElementById('envNotice');
+  const dismiss = document.getElementById('dismissNotice');
+  if (!notice) return;
+
+  const hasENVoices = (window.speechSynthesis.getVoices() || [])
+    .some(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  
+  // Mostra aviso se for Safari/Opera OU se não houver vozes EN
+  if (isProblematicBrowser() || !hasENVoices) {
+    notice.hidden = false;
+  }
+
+  if (dismiss) dismiss.addEventListener('click', () => notice.hidden = true);
+}
+
+// Depois de carregar as vozes:
+ensureVoicesReady().then(() => {
+  populateVoiceSelect();
+  maybeShowNotice();
+});
+
 
   // enable gradient title only if supported
   try {
