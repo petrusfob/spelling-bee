@@ -536,13 +536,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /* Image Path */
 
-      img.src =
-
-        'images/' +
-
+      img.src = 'images/' + 
         word.toLowerCase().replace(/\s+/g, '-') +
-
-        '.png';
+         '.webp';
 
       card.appendChild(img);
 
