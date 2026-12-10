@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    var saved = getSaved('sb_voice');
+    var saved = null;
 
     if (
       saved &&
