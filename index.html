@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spelling Bee – JPI</title>
-  <link rel="icon" type="image/webp" href="images/bee.webp">
+  <link rel="icon" type="image/png" href="images/bee.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -128,17 +128,9 @@
 
       <span id="speedValue">1x</span>
 
-      <div class="voice-block">
-
-        <span class="voice-label" id="voiceLabel">
-          🗣️ Voice:
-        </span>
-
-        <select
-          id="voiceSelect"
-          aria-label="English female voice"
-        ></select>
-
+      <div class="voice-block" hidden>
+        <span class="voice-label" id="voiceLabel">🗣️ Voice:</span>
+        <select id="voiceSelect" aria-label="English female voice"></select>
       </div>
 
     </div>
@@ -165,7 +157,7 @@
 
   </section>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
