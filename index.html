@@ -1,32 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spelling Bee Practice</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spelling Bee – JPI</title>
+  <link rel="icon" type="image/png" href="images/bee.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1 id="pageTitle">Spelling Bee – First Round</h1>
-  <p id="pageDescription">Click a button to hear the pronunciation or the spelling of each word.</p>
 
-  <div class="controls">
-    <label for="speed" id="speedLabel">🔈 Spelling speed:</label>
-    <input type="range" id="speed" min="0.5" max="1.5" value="1" step="0.1">
-    <span id="speedValue">1x</span>
+<body class="home-active">
 
-    <button id="themeToggle">🌙 Dark Mode</button>
-    <button id="langToggle">🌐 Language: EN</button>
+  <!-- ===== HOME PAGE ===== -->
 
-    <!-- Agrupado: Voice + select (não quebra) -->
-    <div class="voice-block">
-      <span class="voice-label">🗣️ Voice:</span>
-      <select id="voiceSelect" aria-label="English female voice"></select>
+  <section id="homePage">
+
+    <!-- ===== FLYING BEES ===== -->
+
+    <div class="flying-bees" aria-hidden="true">
+
+      <img src="images/bee.png"
+           class="flying-bee bee-1" alt="">
+
+      <img src="images/reverse-bee.png"
+           class="flying-bee bee-2" alt="">
+
+      <img src="images/bee.png"
+           class="flying-bee bee-3" alt="">
+
+      <img src="images/reverse-bee.png"
+           class="flying-bee bee-4" alt="">
+
+      <img src="images/bee.png"
+           class="flying-bee bee-5" alt="">
+
+      <img src="images/reverse-bee.png"
+           class="flying-bee bee-6" alt="">
+
     </div>
-  </div>
 
-  <div class="word-grid" id="wordGrid"></div>
+    <header class="home-header">
+
+      <p class="school-name">
+        ESCOLA JOÃO PAULO I
+      </p>
+
+      <p class="program-name">
+        International School
+      </p>
+
+      <div class="bee-logo">🐝</div>
+
+      <h1 class="home-title">SPELLING BEE</h1>
+
+      <h2 id="homeSubtitle">Practice Time!</h2>
+
+      <p id="homeDescription">
+        Select your grade to get started.
+      </p>
+
+    </header>
+
+    <div class="grade-grid">
+
+      <button class="grade-card" data-grade="2">
+        <span class="grade-number">2nd</span>
+        <span class="grade-label">Grade</span>
+        <span class="grade-action">Let's practice!</span>
+      </button>
+
+      <button class="grade-card" data-grade="3">
+        <span class="grade-number">3rd</span>
+        <span class="grade-label">Grade</span>
+        <span class="grade-action">Let's practice!</span>
+      </button>
+
+      <button class="grade-card" data-grade="4">
+        <span class="grade-number">4th</span>
+        <span class="grade-label">Grade</span>
+        <span class="grade-action">Let's practice!</span>
+      </button>
+
+      <button class="grade-card" data-grade="5">
+        <span class="grade-number">5th</span>
+        <span class="grade-label">Grade</span>
+        <span class="grade-action">Let's practice!</span>
+      </button>
+
+    </div>
+
+    <footer class="home-footer">
+      International School • JPI
+    </footer>
+
+  </section>
+
+  <!-- ===== PRACTICE PAGE ===== -->
+
+  <section id="practicePage" hidden>
+
+    <div class="practice-navigation">
+
+      <button id="backButton">🐝 Back to Home</button>
+
+    </div>
+
+    <h1 id="pageTitle">Spelling Bee</h1>
+
+    <p id="pageDescription">
+      Click a button to hear the pronunciation or the spelling of each word.
+    </p>
+
+    <div class="controls" id="practiceControls">
+
+      <label for="speed" id="speedLabel">
+        🔈 Spelling speed:
+      </label>
+
+      <input
+        type="range"
+        id="speed"
+        min="0.5"
+        max="1.5"
+        value="1"
+        step="0.1"
+      >
+
+      <span id="speedValue">1x</span>
+
+      <div class="voice-block">
+
+        <span class="voice-label" id="voiceLabel">
+          🗣️ Voice:
+        </span>
+
+        <select
+          id="voiceSelect"
+          aria-label="English female voice"
+        ></select>
+
+      </div>
+
+    </div>
+
+    <!-- Empty Word Lists -->
+
+    <div id="emptyMessage" hidden>
+
+      <div class="empty-bee">🐝</div>
+
+      <h2 id="comingSoonTitle">
+        Coming soon!
+      </h2>
+
+      <p id="comingSoonDescription">
+        The word list for this grade will be available soon.
+      </p>
+
+    </div>
+
+    <!-- Word Cards -->
+
+    <div class="word-grid" id="wordGrid"></div>
+
+  </section>
 
   <script src="script.js"></script>
+
 </body>
 </html>

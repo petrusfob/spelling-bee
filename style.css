@@ -1,162 +1,1005 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+/* ===== COLOR PALETTE ===== */
 
 :root {
-  --bg-color: #f8f8f8;
-  --text-color: #333;
-  --title-color: #b00;
-  --card-bg: #fff;
-  --button-bg: #ffcc00;
-  --button-hover: #ff9900;
-  --button-text: #000;
-}
-
-body.dark {
   --bg-color: #121212;
   --text-color: #f0f0f0;
-  --title-color: #ff4444;
+  --title-color: #ffcc00;
   --card-bg: #1e1e1e;
-  --button-bg: #333;
-  --button-hover: #555;
-  --button-text: #fff;
+  --secondary-bg: #292929;
+
+  --button-bg: #ffcc00;
+  --button-hover: #ff9900;
+  --button-text: #1b1200;
+
+  --home-bg: #ffb727;
+  --home-text: #1b1200;
+  --grade-card-bg: #ffffff;
+
+  --shadow: rgba(0, 0, 0, 0.35);
+  --home-shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== GENERAL SETTINGS ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: 'Fredoka', Arial, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
+
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(12px, 2.5vw, 24px);
-  transition: background-color 0.3s, color 0.3s;
-  max-width: 1100px;
-  margin: 0 auto;
+
+  color-scheme: dark;
+
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
-h1 {
-  font-size: 2.4em;
-  text-align: center;
-  color: var(--title-color);
-  margin-bottom: 10px;
-  transition: all 0.3s ease;
-}
-.fancy-title {
-  background-image: linear-gradient(90deg, #ff4d4d, #ff9900);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
-  display: inline-block;
-}
-body.dark .fancy-title {
-  background-image: linear-gradient(90deg, #ff6666, #ffaa33);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.15);
-}
+body.home-active {
+  background: linear-gradient(
+    135deg,
+    #191919 0%,
+    #191919 10%,
+    #ffb727 10%,
+    #ffb727 90%,
+    #191919 90%,
+    #191919 100%
+  );
 
-/* -------- Controles -------- */
-.controls {
-  display: flex;
-  flex-wrap: wrap;              /* pode quebrar no mobile */
-  align-items: center;
-  gap: 10px;
+  color: var(--home-text);
+  color-scheme: light;
   justify-content: center;
 }
 
+h1, h2, p {
+  text-align: center;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+  font-family: inherit;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 12px 18px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  min-height: 44px;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2878d0;
+  outline-offset: 4px;
+}
+
+/* ===== HOME PAGE ===== */
+
+#homePage {
+  width: 100%;
+  max-width: 1200px;
+
+  padding: 20px;
+  margin: auto 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: var(--home-text);
+}
+
+.home-header {
+  text-align: center;
+  width: 100%;
+}
+
+.school-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  margin: 0 0 4px;
+}
+
+.program-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  margin: 0 0 8px;
+}
+
+.bee-logo {
+  font-size: 60px;
+  line-height: 1.1;
+
+  margin: 8px 0;
+}
+
+.home-title {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 700;
+  color: var(--home-text);
+
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+#homeSubtitle {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 700;
+
+  margin: 5px 0;
+}
+
+#homeDescription {
+  font-size: 15px;
+  margin: 8px 0 20px;
+}
+
+/* ===== GRADE SELECTION ===== */
+
+.grade-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  width: 100%;
+  max-width: 1000px;
+}
+
+.grade-card {
+  background-color: var(--grade-card-bg);
+  color: var(--home-text);
+
+  border-radius: 18px;
+  box-shadow: 0 5px 12px var(--home-shadow);
+
+  padding: 20px 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.grade-card:hover {
+  background-color: var(--grade-card-bg);
+  transform: translateY(-5px);
+
+  box-shadow: 0 10px 20px var(--home-shadow);
+}
+
+.grade-number {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.grade-label {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.grade-action {
+  background-color: #ffcc00;
+  color: #1b1200;
+
+  padding: 10px 5px;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ===== HOME FOOTER ===== */
+
+.home-footer {
+  margin-top: 20px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-align: center;
+  color: var(--home-text);
+}
+
+/* ===== PRACTICE PAGE ===== */
+
+#practicePage {
+  width: 100%;
+  max-width: 1100px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: var(--text-color);
+}
+
+.practice-navigation {
+  width: 100%;
+
+  display: flex;
+  justify-content: flex-start;
+}
+
+#backButton {
+  background-color: var(--secondary-bg);
+  color: var(--text-color);
+
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+#backButton:hover {
+  background-color: #383838;
+  transform: translateX(-3px);
+}
+
+#pageTitle {
+  font-size: clamp(26px, 5vw, 42px);
+  color: var(--title-color);
+
+  margin: 20px 0 10px;
+}
+
+#pageDescription {
+  font-size: 15px;
+  color: #cccccc;
+
+  margin-bottom: 20px;
+}
+
+/* ===== PRACTICE CONTROLS ===== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
 input[type="range"] {
-  width: clamp(140px, 30vw, 220px);
-  vertical-align: middle;
-  margin: 0;
+  width: clamp(120px, 25vw, 220px);
+  accent-color: #ffb727;
+
+  cursor: pointer;
 }
 
 #speedValue {
   display: inline-block;
   width: 4ch;
+
   text-align: center;
   font-variant-numeric: tabular-nums;
-  transition: width 0.25s ease;
-  font-size: clamp(14px, 2.6vw, 16px);
-  font-family: inherit;
 }
 
-/* Voice: + select em uma ÚNICA linha (não quebra) */
-.voice-block{
+.voice-block {
   display: inline-flex;
   align-items: center;
+
   gap: 8px;
-  white-space: nowrap;          /* mantém juntos */
-  flex: 0 0 auto;               /* não ocupar espaço elástico */
+  white-space: nowrap;
 }
-.voice-label{ display:inline-flex; align-items:center; }
 
 #voiceSelect {
-  max-width: 280px;
-  font-size: clamp(12px, 2.4vw, 14px);
+  max-width: 240px;
   height: 36px;
-  line-height: 36px;
+
   padding: 0 10px;
-  vertical-align: middle;
-}
-@supports (position: relative) {
-  #voiceSelect { position: relative; top: -1px; }
+
+  background-color: var(--secondary-bg);
+  color: var(--text-color);
+
+  border: 1px solid #555555;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 13px;
 }
 
-/* -------- Grid/cards -------- */
+/* ===== WORD GRID ===== */
+
 .word-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
-  gap: clamp(8px, 2vw, 16px);
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
+
+  gap: 15px;
+
   width: 100%;
-  max-width: 900px;
+  max-width: 1000px;
+
   margin-top: 10px;
-  padding: 0 clamp(4px, 2vw, 12px);
-  box-sizing: border-box;
 }
+
+/* ===== WORD CARDS ===== */
+
 .word-card {
-  background: var(--card-bg);
+  background-color: var(--card-bg);
+
+  border: 1px solid #303030;
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  padding: clamp(8px, 2.2vw, 14px);
+
+  box-shadow: 0 2px 6px var(--shadow);
+
+  padding: 14px;
+
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
   gap: 8px;
-  transition: background-color 0.3s;
 }
-button {
-  background-color: var(--button-bg);
-  color: var(--button-text);
-  border: none;
-  border-radius: 10px;
-  padding: clamp(10px, 2.4vw, 14px) clamp(12px, 3vw, 18px);
-  font-size: clamp(14px, 2.6vw, 16px);
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  min-height: 44px;
-  min-width: 44px;
+
+/* ===== WORD ILLUSTRATIONS ===== */
+
+.word-image {
+  width: 100%;
+  max-width: 150px;
+  height: 130px;
+
+  object-fit: contain;
+
+  display: block;
+  margin: 0 auto;
 }
-button:hover { background-color: var(--button-hover); }
+
+/* ===== WORD LABELS ===== */
 
 .word-label {
   font-size: clamp(16px, 3.2vw, 20px);
-  font-weight: bold;
+  font-weight: 700;
+
+  color: var(--text-color);
+
   text-transform: uppercase;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+/* ===== SAY AND SPELL BUTTONS ===== */
+
+.btn-say,
+.btn-spell {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+.btn-say:hover,
+.btn-spell:hover {
+  background-color: var(--button-hover);
+}
+
+/* ===== COMING SOON ===== */
+
+#emptyMessage {
+  background-color: var(--card-bg);
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 35px 20px;
+
+  border: 1px solid #303030;
+  border-radius: 20px;
+
+  box-shadow: 0 4px 12px var(--shadow);
+
+  text-align: center;
+  margin: 20px 0;
+}
+
+.empty-bee {
+  font-size: 70px;
+}
+
+#comingSoonTitle {
+  font-size: 28px;
+  color: var(--title-color);
+}
+
+#comingSoonDescription {
+  font-size: 15px;
+  color: #cccccc;
+}
+
+/* ===== TABLETS AND MOBILE ===== */
+
+@media (max-width: 768px) {
+
+  #homePage {
+    padding: 15px;
+  }
+
+  .grade-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    max-width: 500px;
+    gap: 12px;
+  }
+
+  .grade-card {
+    padding: 15px 10px;
+  }
+
+  .grade-number {
+    font-size: 36px;
+  }
+
+  .grade-label {
+    font-size: 18px;
+  }
+
+  .bee-logo {
+    font-size: 48px;
+  }
+
+  #homeDescription {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+}
+
+/* ===== SMALL MOBILE DEVICES ===== */
+
+@media (max-width: 480px) {
+
+  #practicePage {
+    padding: 15px;
+  }
+
+  .grade-action {
+    font-size: 12px;
+  }
+
+  .word-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .word-card {
+    padding: 10px;
+  }
+
+  .word-image {
+    height: 110px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  #voiceSelect {
+    max-width: 200px;
+  }
+
+}
+
+/* ===== SMALLER SCREEN HEIGHT ===== */
+
+/* ===== SMALLER SCREEN HEIGHT ===== */
+
+@media (max-height: 650px) {
+
+  #homePage {
+    padding: 15px 20px;
+  }
+
+  .bee-logo {
+    font-size: 65px;
+    margin: 10px 0;
+  }
+
+  .home-title {
+    font-size: 48px;
+    margin: 8px 0;
+  }
+
+  #homeSubtitle {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+
+  #homeDescription {
+    font-size: 15px;
+    margin: 10px 0 20px;
+  }
+
+  .grade-card {
+    padding: 25px 15px;
+    gap: 6px;
+  }
+
+  .grade-number {
+    font-size: 44px;
+  }
+
+  .grade-label {
+    font-size: 20px;
+  }
+
+  .grade-action {
+    margin-top: 10px;
+    padding: 12px 5px;
+  }
+
+  .home-footer {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+}
+
+/* ===== VERY SMALL SCREENS ===== */
+
+@media (max-height: 650px) and (max-width: 768px) {
+
+  .bee-logo {
+    font-size: 42px;
+  }
+
+  .home-title {
+    font-size: 30px;
+  }
+
+  #homeSubtitle {
+    font-size: 18px;
+  }
+
+  .grade-card {
+    padding: 12px 10px;
+  }
+
+  .grade-number {
+    font-size: 34px;
+  }
+
+  .grade-action {
+    padding: 8px 5px;
+  }
+
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    transition: none !important;
+  }
+
+}
+
+/* ========================================
+   FLYING BEES
+======================================== */
+
+.flying-bees {
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* Keep content above flying bees */
+
+.home-header,
+.grade-grid,
+.home-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bee appearance */
+
+.flying-bee {
+  position: absolute;
+
+  width: 45px;
+  height: auto;
+
+  object-fit: contain;
+
+  opacity: 0.85;
+
+  user-select: none;
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+/* ===== BEE 1 ===== */
+
+.bee-1 {
+  top: 12%;
+  left: 100%;
+  width: 56px;
+
+  animation: flyLeft 30s linear infinite;
+  animation-delay: -5s;
+}
+
+/* ===== BEE 2 ===== */
+
+.bee-2 {
+  top: 30%;
+  right: 100%;
+  width: 44px;
+
+  animation: flyRight 38s linear infinite;
+  animation-delay: -18s;
+}
+
+/* ===== BEE 3 ===== */
+
+.bee-3 {
+  top: 72%;
+  left: 100%;
+  width: 50px;
+
+  animation: flyLeft 35s linear infinite;
+  animation-delay: -22s;
+}
+
+/* ===== BEE 4 ===== */
+
+.bee-4 {
+  top: 88%;
+  right: 100%;
+  width: 62px;
+
+  animation: flyRight 42s linear infinite;
+  animation-delay: -10s;
+}
+
+/* ===== BEE 5 ===== */
+
+.bee-5 {
+  top: 48%;
+  left: 100%;
+  width: 48px;
+
+  animation: flyLeft 40s linear infinite;
+  animation-delay: -28s;
+}
+
+/* ===== BEE 6 ===== */
+
+.bee-6 {
+  top: 5%;
+  right: 100%;
+  width: 54px;
+
+  animation: flyRight 36s linear infinite;
+  animation-delay: -15s;
+}
+
+/* Flying towards the left */
+
+@keyframes flyLeft {
+
+  0% {
+    transform: translate(60px, 0);
+  }
+
+  25% {
+    transform: translate(-25vw, -20px);
+  }
+
+  50% {
+    transform: translate(-50vw, 10px);
+  }
+
+  75% {
+    transform: translate(-75vw, -15px);
+  }
+
+  100% {
+    transform: translate(
+      calc(-100vw - 60px), 0
+    );
+  }
+
+}
+
+/* Flying towards the right */
+
+@keyframes flyRight {
+
+  0% {
+    transform: translate(-60px, 0);
+  }
+
+  25% {
+    transform: translate(25vw, 15px);
+  }
+
+  50% {
+    transform: translate(50vw, -20px);
+  }
+
+  75% {
+    transform: translate(75vw, 10px);
+  }
+
+  100% {
+    transform: translate(
+      calc(100vw + 60px), 0
+    );
+  }
+
+}
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+
+  .flying-bee {
+    width: 38px;
+  }
+
+  .bee-3,
+  .bee-4,
+  .bee-5,
+  .bee-6 {
+    display: none;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flying-bees {
+    display: none;
+  }
+
+}
+
+/* ========================================
+   PRACTICE PAGE - BEE THEME
+======================================== */
+
+/* Page Background */
+
+#practicePage {
+  color: #f0f0f0;
+}
+
+#pageTitle {
+  color: #ffb727;
+}
+
+/* Back to Home Button */
+
+#backButton {
+  background-color: #ffb727;
+  color: #191919;
+  border-radius: 12px;
+}
+
+#backButton:hover {
+  background-color: #ffdd55;
+}
+
+/* Word Cards */
+
+.word-card {
+  background-color: #ffb727;
+
+  border: 2px solid #ffcc00;
+  border-radius: 20px;
+
+  padding: 10px;
+  gap: 8px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.word-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45);
+}
+
+/* Illustration Area */
+
+.word-image {
+  background-color: #fff8e7;
+
+  width: 100%;
+  max-width: none;
+  height: 140px;
+
+  padding: 12px;
+
+  border-radius: 12px 12px 0 0;
+
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Word Labels */
+
+.word-label {
+  background-color: #fff8e7;
+  color: #191919;
+
+  width: 100%;
+  padding: 10px 5px;
+
+  border-radius: 0 0 12px 12px;
+
+  font-size: clamp(16px, 3vw, 20px);
+  font-weight: 700;
+
   text-align: center;
 }
 
-/* -------- Responsivo -------- */
+/* Connect Illustration and Word */
+
+.word-image + .word-label {
+  margin-top: -8px;
+}
+
+/* Words Without Illustrations */
+
+.word-label:first-child {
+  border-radius: 12px;
+}
+
+/* Say Button */
+
+.btn-say {
+  background-color: #ffdd55;
+  color: #191919;
+
+  width: 100%;
+  border-radius: 10px;
+
+  font-weight: 600;
+}
+
+.btn-say:hover {
+  background-color: #ffe680;
+}
+
+/* Spell Button */
+
+.btn-spell {
+  background-color: #191919;
+  color: #ffffff;
+
+  width: 100%;
+  border-radius: 10px;
+
+  font-weight: 600;
+}
+
+.btn-spell:hover {
+  background-color: #383838;
+}
+
+/* Spelling Speed */
+
+input[type="range"] {
+  accent-color: #ffb727;
+}
+
+#speedValue {
+  color: #ffcc00;
+  font-weight: 600;
+}
+
+/* Voice Selection */
+
+#voiceSelect {
+  background-color: #292929;
+  color: #ffffff;
+
+  border: 1px solid #ffb727;
+  border-radius: 8px;
+}
+
+/* Coming Soon Card */
+
+#emptyMessage {
+  border: 2px solid #ffb727;
+  border-radius: 20px;
+}
+
+/* Mobile Responsiveness */
+
 @media (max-width: 480px) {
-  h1 { font-size: 2em; }
-  .controls { gap: 8px; }
-}
-@media (min-width: 1024px) {
-  h1 { font-size: 2.8em; }
-  .word-grid { max-width: 1000px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+
+  .word-card {
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .word-image {
+    height: 110px;
+    padding: 8px;
+  }
+
+  .word-label {
+    font-size: 16px;
+  }
+
+  .btn-say,
+  .btn-spell {
+    font-size: 14px;
+    padding: 10px 5px;
+  }
+
 }
