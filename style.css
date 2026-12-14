@@ -1177,3 +1177,40 @@ body.teacher-panel-open {overflow:hidden}
 @media(max-width:480px){.teacher-panel{width:100%;padding:18px;border-left:none}#teacherPanelTitle{font-size:22px}.teacher-grade-block{padding:12px}.teacher-round-grid{gap:6px}.teacher-round-card{min-height:80px;padding:8px 3px}.teacher-round-name{font-size:12px}.teacher-round-status{font-size:11px}.teacher-round-icon{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.teacher-panel,.teacher-overlay{animation:none!important}}
 /* END OF TEACHER PANEL STYLES */
+
+/* ===== TEACHER ACCESS - MOBILE FIX ===== */
+
+@media (max-width: 768px) {
+
+  .teacher-access-button {
+    position: fixed;
+
+    top: 15px;
+    right: 15px;
+
+    margin: 0;
+
+    padding: 8px 12px;
+
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+}
+
+/* ===== BEE LOGO FIX ===== */
+
+.bee-logo img {
+  display: block;
+  width: 80px;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+
+  .bee-logo img {
+    width: 65px;
+  }
+
+}
