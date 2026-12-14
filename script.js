@@ -1,97 +1,680 @@
-
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ========================================
-     WORD LISTS BY GRADE
+     TEACHER SETTINGS
+     ROUND UNLOCK CONTROL
+
+     1 = Only Round 1
+     2 = Rounds 1 and 2
+     3 = All Rounds
+  ======================================== */
+
+  var unlockedRounds = {
+
+    2: 1, // 2nd Grade
+    3: 3, // 3rd Grade
+    4: 1, // 4th Grade
+    5: 1  // 5th Grade
+
+  };
+
+  /* ========================================
+     WORD LISTS BY GRADE AND ROUND
   ======================================== */
 
   var gradeWords = {
 
-    // ===== 2ND GRADE =====
+    // ========================================
+    // 2ND GRADE
+    // ========================================
 
-    2: [
+    2: {
 
-      // First Round (30)
+      // ===== ROUND 1 =====
 
-      'father',
-      'mother',
-      'brother',
-      'sister',
-      'grandmother',
-      'grandfather',
-      'cousin',
-      'adult',
-      'child',
-      'teenager',
-      'elder',
-      'hair',
-      'skin',
-      'eyes',
-      'aunt',
-      'uncle',
-      'bathroom',
-      'bedroom',
-      'kitchen',
-      'living room',
-      'family',
-      'nickname',
-      'routine',
-      'breakfast',
-      'floor',
-      'clothes',
-      'toys',
-      'shower',
-      'morning',
-      'afternoon',
+      1: [
+        'father',
+        'mother',
+        'brother',
+        'sister',
+        'grandmother',
+        'grandfather',
+        'cousin',
+        'adult',
+        'child',
+        'teenager',
+        'elder',
+        'hair',
+        'skin',
+        'eyes',
+        'aunt',
+        'uncle',
+        'bathroom',
+        'bedroom',
+        'kitchen',
+        'living room',
+        'family',
+        'nickname',
+        'routine',
+        'breakfast',
+        'floor',
+        'clothes',
+        'toys',
+        'shower',
+        'morning',
+        'afternoon'
+      ],
 
-      // Second Round (20)
+      // ===== ROUND 2 =====
 
-      'evening',
-      'sport',
-      'sing',
-      'read',
-      'write',
-      'watch',
-      'listen',
-      'draw',
-      'balloon',
-      'helicopter',
-      'board game',
-      'boat',
-      'lorry',
-      'plane',
-      'robot',
-      'train',
-      'beach',
-      'countryside',
-      'mountains',
-      'city'
+      2: [
+        'father',
+        'mother',
+        'brother',
+        'sister',
+        'grandmother',
+        'grandfather',
+        'cousin',
+        'adult',
+        'child',
+        'teenager',
+        'elder',
+        'hair',
+        'skin',
+        'eyes',
+        'aunt',
+        'uncle',
+        'bathroom',
+        'bedroom',
+        'kitchen',
+        'living room',
+        'family',
+        'nickname',
+        'routine',
+        'breakfast',
+        'floor',
+        'clothes',
+        'toys',
+        'shower',
+        'morning',
+        'afternoon',
+        'evening',
+        'sport',
+        'sing',
+        'read',
+        'write',
+        'watch',
+        'listen',
+        'draw',
+        'balloon',
+        'helicopter',
+        'board game',
+        'boat',
+        'lorry',
+        'plane',
+        'robot',
+        'train',
+        'beach',
+        'countryside',
+        'mountains',
+        'city'
+      ],
 
-    ],
+      // ===== ROUND 3 =====
 
-    // ===== 3RD GRADE =====
+      3: [
+        'father',
+        'mother',
+        'brother',
+        'sister',
+        'grandmother',
+        'grandfather',
+        'cousin',
+        'adult',
+        'child',
+        'teenager',
+        'elder',
+        'hair',
+        'skin',
+        'eyes',
+        'aunt',
+        'uncle',
+        'bathroom',
+        'bedroom',
+        'kitchen',
+        'room',
+        'family',
+        'nickname',
+        'routine',
+        'breakfast',
+        'floor',
+        'clothes',
+        'toys',
+        'shower',
+        'morning',
+        'afternoon',
+        'evening',
+        'sport',
+        'sing',
+        'read',
+        'write',
+        'watch',
+        'listen',
+        'draw',
+        'balloon',
+        'helicopter',
+        'game',
+        'boat',
+        'lorry',
+        'plane',
+        'robot',
+        'train',
+        'beach',
+        'countryside',
+        'mountains',
+        'city',
+        'shark',
+        'crab',
+        'clam',
+        'starfish',
+        'turtle',
+        'jellyfish',
+        'octopus',
+        'restaurant',
+        'pharmacy',
+        'supermarket',
+        'toyshop',
+        'bookshop',
+        'bakery',
+        'cuboid',
+        'sphere',
+        'cylinder',
+        'cone',
+        'pyramid',
+        'cube',
+        'park',
+        'playground',
+        'car',
+        'bike',
+        'bus',
+        'train',
+        'plane',
+        'motorbike',
+        'canoe',
+        'hippo',
+        'elephant'
+      ]
 
-    3: [
+    },
 
-      // Add words here
+    // ========================================
+    // 3RD GRADE
+    // ========================================
 
-    ],
+    3: {
 
-    // ===== 4TH GRADE =====
+      // ===== ROUND 1 =====
 
-    4: [
+      1: [
+        'apple',
+        'balloon',
+        'cat',
+        'dog',
+        'elephant',
+        'fish',
+        'grapes',
+        'house',
+        'ice',
+        'jump',
+        'popcorn',
+        'lion',
+        'mouse',
+        'night',
+        'orange',
+        'pig',
+        'cake',
+        'rain',
+        'sun',
+        'tree',
+        'family',
+        'nickname',
+        'routine',
+        'breakfast',
+        'floor',
+        'clothes',
+        'toys',
+        'shower',
+        'morning',
+        'afternoon'
+      ],
 
-      // Add words here
+      // ===== ROUND 2 =====
 
-    ],
+      2: [
+        'circle',
+        'candle',
+        'table',
+        'brush',
+        'bear',
+        'soccer',
+        'theater',
+        'singer',
+        'wolf',
+        'practice',
+        'museum',
+        'field',
+        'chair',
+        'wolf',
+        'guitar',
+        'tennis',
+        'door',
+        'bread',
+        'artist',
+        'penguin',
+        'sofa',
+        'bed',
+        'corn',
+        'gym',
+        'kitchen'
+      ],
 
-    // ===== 5TH GRADE =====
+      // ===== ROUND 3 =====
 
-    5: [
+      3: [
+        'swim',
+        'fly',
+        'forest',
+        'fin',
+        'ocean',
+        'beak',
+        'grassland',
+        'tail',
+        'tusks',
+        'hair',
+        'jump',
+        'run',
+        'parrot',
+        'wings',
+        'frog',
+        'scales',
+        'snake',
+        'giraffe',
+        'whale',
+        'polar',
+        'wolf',
+        'body',
+        'habitat',
+        'desert',
+        'mammal'
+      ]
 
-      // Add words here
+    },
 
-    ]
+    // ========================================
+    // 4TH GRADE
+    // ========================================
+
+    4: {
+
+      // ===== ROUND 1 =====
+
+      1: [
+        'street',
+        'grocery',
+        'clown',
+        'road',
+        'market',
+        'astronaut',
+        'square',
+        'station',
+        'interview',
+        'playground',
+        'library',
+        'near',
+        'right',
+        'happy',
+        'thursday',
+        'monday',
+        'yesterday',
+        'tomorrow',
+        'straight',
+        'hair',
+        'curly',
+        'beard',
+        'floor',
+        'basement',
+        'shoulder',
+        'thin',
+        'finger',
+        'neck',
+        'lift',
+        'shower'
+      ],
+
+      // ===== ROUND 2 =====
+
+      2: [
+        'street',
+        'grocery',
+        'clown',
+        'road',
+        'market',
+        'astronaut',
+        'square',
+        'station',
+        'interview',
+        'playground',
+        'library',
+        'near',
+        'right',
+        'happy',
+        'thursday',
+        'monday',
+        'yesterday',
+        'tomorrow',
+        'straight',
+        'hair',
+        'curly',
+        'beard',
+        'floor',
+        'basement',
+        'shoulder',
+        'thin',
+        'finger',
+        'neck',
+        'lift',
+        'shower',
+        'moustache',
+        'fair',
+        'fat',
+        'elevator',
+        'downstairs',
+        'upstairs',
+        'lift',
+        'always',
+        'before',
+        'weekend',
+        'party',
+        'thirsty',
+        'hungry',
+        'sugar',
+        'bowl',
+        'soup',
+        'tea',
+        'sandwich',
+        'honey',
+        'vegetable'
+      ],
+
+      // ===== ROUND 3 =====
+
+      3: [
+        'street',
+        'grocery',
+        'clown',
+        'road',
+        'market',
+        'astronaut',
+        'square',
+        'station',
+        'interview',
+        'playground',
+        'library',
+        'near',
+        'right',
+        'happy',
+        'thursday',
+        'monday',
+        'yesterday',
+        'tomorrow',
+        'straight',
+        'hair',
+        'curly',
+        'beard',
+        'floor',
+        'basement',
+        'shoulder',
+        'thin',
+        'finger',
+        'neck',
+        'lift',
+        'shower',
+        'moustache',
+        'fair',
+        'fat',
+        'elevator',
+        'downstairs',
+        'upstairs',
+        'lift',
+        'always',
+        'before',
+        'weekend',
+        'party',
+        'thirsty',
+        'hungry',
+        'sugar',
+        'bowl',
+        'soup',
+        'tea',
+        'sandwich',
+        'honey',
+        'vegetable',
+        'tooth',
+        'ground',
+        'internet',
+        'gadgets',
+        'routine',
+        'appearance',
+        'picnic',
+        'butter',
+        'piece',
+        'snack',
+        'beverage',
+        'food',
+        'portrait',
+        'future',
+        'clock',
+        'protein',
+        'carbohydrates',
+        'human',
+        'pictures',
+        'recipe',
+        'lemonade',
+        'cheese',
+        'volleyball',
+        'museum',
+        'mountain',
+        'strawberry',
+        'pencil',
+        'table tennis',
+        'wheelchair',
+        'forest'
+      ]
+
+    },
+
+    // ========================================
+    // 5TH GRADE
+    // ========================================
+
+    5: {
+
+      // ===== ROUND 1 =====
+
+      1: [
+        'angry',
+        'aunt',
+        'board',
+        'book',
+        'brother',
+        'chair',
+        'classroom',
+        'cousin',
+        'desk',
+        'eraser',
+        'family',
+        'father',
+        'happy',
+        'hungry',
+        'jump',
+        'mother',
+        'notebook',
+        'pen',
+        'pencil',
+        'play',
+        'read',
+        'run',
+        'sad',
+        'school',
+        'sister',
+        'student',
+        'teacher',
+        'tired',
+        'uncle',
+        'write'
+      ],
+
+      // ===== ROUND 2 =====
+
+      2: [
+        'angry',
+        'book',
+        'classroom',
+        'eraser',
+        'happy',
+        'mother',
+        'pencil',
+        'run',
+        'sister',
+        'tired',
+        'board',
+        'chair',
+        'desk',
+        'father',
+        'jump',
+        'pen',
+        'read',
+        'school',
+        'teacher',
+        'write',
+        'aunt',
+        'brother',
+        'cousin',
+        'family',
+        'hungry',
+        'notebook',
+        'play',
+        'sad',
+        'student',
+        'uncle',
+        'continent',
+        'island',
+        'headache',
+        'architect',
+        'athlete',
+        'scientist',
+        'engineer',
+        'match',
+        'environment',
+        'address',
+        'neighborhood',
+        'allergy',
+        'nurse',
+        'firefighter',
+        'stadium',
+        'competition',
+        'broken',
+        'challenge',
+        'technology',
+        'business'
+      ],
+
+      // ===== ROUND 3 =====
+
+      3: [
+        'angry',
+        'book',
+        'classroom',
+        'eraser',
+        'happy',
+        'mother',
+        'pencil',
+        'run',
+        'sister',
+        'tired',
+        'board',
+        'chair',
+        'desk',
+        'father',
+        'jump',
+        'pen',
+        'read',
+        'allergy',
+        'goalkeeper',
+        'baker',
+        'dentist',
+        'hurt',
+        'stomachache',
+        'between',
+        'rocket',
+        'computers',
+        'office',
+        'school',
+        'teacher',
+        'write',
+        'aunt',
+        'brother',
+        'cousin',
+        'family',
+        'hungry',
+        'notebook',
+        'play',
+        'sad',
+        'student',
+        'uncle',
+        'continent',
+        'island',
+        'headache',
+        'architect',
+        'medicine',
+        'behind',
+        'country',
+        'tournament',
+        'language',
+        'astronaut',
+        'tourist',
+        'disappear',
+        'machine',
+        'factory',
+        'athlete',
+        'scientist',
+        'engineer',
+        'match',
+        'environment',
+        'address',
+        'neighborhood',
+        'allergy',
+        'nurse',
+        'firefighter',
+        'stadium',
+        'competition',
+        'broken',
+        'challenge',
+        'technology',
+        'business',
+        'fever',
+        'pilot',
+        'dizzy',
+        'compass',
+        'cold',
+        'corner',
+        'champion',
+        'score',
+        'change',
+        'surgeries'
+      ]
+
+    }
 
   };
 
@@ -109,38 +692,73 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   /* ========================================
+     ROUND NAMES
+  ======================================== */
+
+  var roundNames = {
+
+    1: '1st Round',
+    2: '2nd Round',
+    3: '3rd Round'
+
+  };
+
+  /* ========================================
      UI ELEMENTS
   ======================================== */
 
-  var homePage = document.getElementById('homePage');
+  var homePage =
+    document.getElementById('homePage');
 
-  var practicePage = document.getElementById('practicePage');
+  var practicePage =
+    document.getElementById('practicePage');
 
-  var gradeButtons = document.querySelectorAll('.grade-card');
+  var gradeButtons =
+    document.querySelectorAll('.grade-card');
 
-  var backButton = document.getElementById('backButton');
+  var roundButtons =
+    document.querySelectorAll('.round-card');
 
-  var grid = document.getElementById('wordGrid');
+  var backButton =
+    document.getElementById('backButton');
 
-  var speedInput = document.getElementById('speed');
+  var grid =
+    document.getElementById('wordGrid');
 
-  var speedValue = document.getElementById('speedValue');
+  var speedInput =
+    document.getElementById('speed');
 
-  var title = document.getElementById('pageTitle');
+  var speedValue =
+    document.getElementById('speedValue');
 
-  var description = document.getElementById('pageDescription');
+  var title =
+    document.getElementById('pageTitle');
 
-  var voiceSelect = document.getElementById('voiceSelect');
+  var description =
+    document.getElementById('pageDescription');
 
-  var practiceControls = document.getElementById('practiceControls');
+  var roundTitle =
+    document.getElementById('roundTitle');
 
-  var emptyMessage = document.getElementById('emptyMessage');
+  var roundDescription =
+    document.getElementById('roundDescription');
+
+  var voiceSelect =
+    document.getElementById('voiceSelect');
+
+  var practiceControls =
+    document.getElementById('practiceControls');
+
+  var emptyMessage =
+    document.getElementById('emptyMessage');
 
   /* ========================================
      CURRENT STATE
   ======================================== */
 
   var currentGrade = null;
+
+  var currentRound = 1;
 
   var englishVoice = null;
 
@@ -235,7 +853,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-    var voices = window.speechSynthesis.getVoices() || [];
+    var voices =
+      window.speechSynthesis.getVoices() || [];
 
     var out = [];
 
@@ -267,11 +886,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var isGB = lang.startsWith('en-gb');
 
       var allowUS = FEMALE_US.some(
-        f => name.includes(f) || voiceURI.includes(f)
+        f => name.includes(f) ||
+             voiceURI.includes(f)
       );
 
       var allowGB = FEMALE_GB.some(
-        f => name.includes(f) || voiceURI.includes(f)
+        f => name.includes(f) ||
+             voiceURI.includes(f)
       );
 
       if (
@@ -320,7 +941,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var opt = document.createElement('option');
 
-      opt.textContent = 'No English female voice found';
+      opt.textContent =
+        'No English female voice found';
 
       opt.disabled = true;
 
@@ -340,11 +962,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     enFemales.forEach(function (v) {
 
-      var option = document.createElement('option');
+      var option =
+        document.createElement('option');
 
       option.value = v.name;
 
-      option.textContent = v.name + ' (' + v.lang + ')';
+      option.textContent =
+        v.name + ' (' + v.lang + ')';
 
       voiceSelect.appendChild(option);
 
@@ -464,7 +1088,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.speechSynthesis.cancel();
 
-    var utter = new SpeechSynthesisUtterance(text);
+    var utter =
+      new SpeechSynthesisUtterance(text);
 
     selectEnglishVoice();
 
@@ -536,9 +1161,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /* Image Path */
 
-      img.src = 'images/' + 
+      img.src = 'images/' +
         word.toLowerCase().replace(/\s+/g, '-') +
-         '.webp';
+        '.webp';
 
       card.appendChild(img);
 
@@ -554,7 +1179,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /* Create Say Button */
 
-      var btnSay = document.createElement('button');
+      var btnSay =
+        document.createElement('button');
 
       btnSay.className = 'btn-say';
 
@@ -573,7 +1199,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /* Create Spell Button */
 
-      var btnSpell = document.createElement('button');
+      var btnSpell =
+        document.createElement('button');
 
       btnSpell.className = 'btn-spell';
 
@@ -615,22 +1242,203 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ========================================
+     ROUND UNLOCK SYSTEM
+  ======================================== */
+
+  function isRoundUnlocked(grade, round) {
+
+    var maxRound = unlockedRounds[grade] || 1;
+
+    return round >= 1 &&
+           round <= 3 &&
+           round <= maxRound;
+
+  }
+
+  /* ========================================
+     UPDATE ROUND BUTTONS
+  ======================================== */
+
+  function updateRoundButtons() {
+
+    roundButtons.forEach(function (button) {
+
+      var round = Number(button.dataset.round);
+
+      var available =
+        isRoundUnlocked(currentGrade, round);
+
+      var selected =
+        available && round === currentRound;
+
+      var icon =
+        button.querySelector('.round-icon');
+
+      var status =
+        button.querySelector('.round-status');
+
+      /* Remove Previous States */
+
+      button.classList.remove(
+        'available',
+        'locked',
+        'selected'
+      );
+
+      /* Available Round */
+
+      if (available) {
+
+        button.classList.add('available');
+
+        button.disabled = false;
+
+        status.textContent = 'Available';
+
+        icon.textContent =
+          round === 3 ? '🏆' : '🔓';
+
+      } else {
+
+        /* Locked Round */
+
+        button.classList.add('locked');
+
+        button.disabled = true;
+
+        status.textContent = 'Locked';
+
+        icon.textContent = '🔒';
+
+      }
+
+      /* Selected Round */
+
+      if (selected) {
+
+        button.classList.add('selected');
+
+      }
+
+      button.setAttribute(
+        'aria-pressed',
+        selected ? 'true' : 'false'
+      );
+
+      button.setAttribute(
+        'aria-label',
+        roundNames[round] + ' - ' +
+        (available ? 'Available' : 'Locked')
+      );
+
+    });
+
+  }
+
+  /* ========================================
+     OPEN SELECTED ROUND
+  ======================================== */
+
+  function openRound(round) {
+
+    /* Prevent Access to Locked Rounds */
+
+    if (currentGrade === null) {
+
+      return;
+
+    }
+
+    if (!isRoundUnlocked(currentGrade, round)) {
+
+      return;
+
+    }
+
+    /* Update Current Round */
+
+    currentRound = round;
+
+    try {
+      sessionStorage.setItem('sb_grade', currentGrade);
+      sessionStorage.setItem('sb_round', currentRound);
+    } catch (e) {}
+
+    stopSpeech();
+
+    /* Get Word List */
+
+    var grade = gradeWords[currentGrade] || {};
+
+    var words = grade[currentRound] || [];
+
+    /* Update Round Title */
+
+    roundTitle.textContent =
+      roundNames[currentRound];
+
+    /* Update Round Buttons */
+
+    updateRoundButtons();
+
+    /* Check Word List */
+
+    if (words.length === 0) {
+
+      grid.innerHTML = '';
+
+      grid.hidden = true;
+
+      practiceControls.hidden = true;
+
+      roundDescription.hidden = true;
+
+      emptyMessage.hidden = false;
+
+    } else {
+
+      grid.hidden = false;
+
+      practiceControls.hidden = false;
+
+      roundDescription.hidden = false;
+
+      emptyMessage.hidden = true;
+
+      renderWords(words);
+
+    }
+
+  }
+
+  /* ========================================
      OPEN SELECTED GRADE
      DARK THEME
   ======================================== */
 
   function openGrade(grade) {
 
+    if (!gradeWords[grade]) {
+
+      return;
+
+    }
+
     currentGrade = grade;
 
-    stopSpeech();
+    currentRound = 1;
 
-    var words = gradeWords[grade] || [];
+    stopSpeech();
 
     /* Update Page Title */
 
     title.textContent =
       'Spelling Bee – ' + gradeNames[grade];
+
+    description.textContent =
+      'Select your round and start practicing!';
+
+    description.hidden = false;
 
     /* Hide Home Page */
 
@@ -644,33 +1452,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.body.classList.remove('home-active');
 
-    /* Check Word List */
+    /* Open First Round */
 
-    if (words.length === 0) {
-
-      grid.innerHTML = '';
-
-      grid.hidden = true;
-
-      practiceControls.hidden = true;
-
-      description.hidden = true;
-
-      emptyMessage.hidden = false;
-
-    } else {
-
-      grid.hidden = false;
-
-      practiceControls.hidden = false;
-
-      description.hidden = false;
-
-      emptyMessage.hidden = true;
-
-      renderWords(words);
-
-    }
+    openRound(1);
 
     window.scrollTo(0, 0);
 
@@ -690,6 +1474,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var previousGrade = currentGrade;
 
     currentGrade = null;
+
+    currentRound = 1;
+
+    try {
+      sessionStorage.removeItem('sb_grade');
+      sessionStorage.removeItem('sb_round');
+    } catch (e) {}
 
     /* Hide Practice Page */
 
@@ -715,7 +1506,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var previousButton = document.querySelector(
 
-        '.grade-card[data-grade="' + previousGrade + '"]'
+        '.grade-card[data-grade="' +
+        previousGrade + '"]'
 
       );
 
@@ -746,6 +1538,22 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ========================================
+     ROUND SELECTION
+  ======================================== */
+
+  roundButtons.forEach(function (button) {
+
+    button.addEventListener('click', function () {
+
+      var round = Number(button.dataset.round);
+
+      openRound(round);
+
+    });
+
+  });
+
+  /* ========================================
      BACK BUTTON
   ======================================== */
 
@@ -757,7 +1565,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   speedInput.addEventListener('input', function () {
 
-    speedValue.textContent = speedInput.value + 'x';
+    speedValue.textContent =
+      speedInput.value + 'x';
 
   });
 
@@ -779,6 +1588,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.documentElement.lang = 'en';
 
-  goHome();
+  var savedGrade = null;
+  var savedRound = 1;
+
+  try {
+    savedGrade = Number(
+      sessionStorage.getItem('sb_grade')
+    );
+
+    savedRound = Number(
+      sessionStorage.getItem('sb_round')
+    ) || 1;
+  } catch (e) {}
+
+  if (gradeWords[savedGrade]) {
+
+    openGrade(savedGrade);
+
+    if (isRoundUnlocked(savedGrade, savedRound)) {
+      openRound(savedRound);
+    }
+
+  } else {
+
+    goHome();
+
+  }
 
 });
