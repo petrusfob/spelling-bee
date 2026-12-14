@@ -1,12 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spelling Bee – JPI</title>
-  <link rel="icon" type="image/png" href="images/bee.webp">
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/webp" href="images/bee.webp">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body class="home-active">
@@ -61,6 +61,8 @@
 
     </header>
 
+    <!-- ===== GRADE SELECTION ===== -->
+
     <div class="grade-grid">
 
       <button class="grade-card" data-grade="2">
@@ -99,17 +101,115 @@
 
   <section id="practicePage" hidden>
 
+    <!-- ===== NAVIGATION ===== -->
+
     <div class="practice-navigation">
 
-      <button id="backButton">🐝 Back to Home</button>
+      <button id="backButton">
+        🐝 Back to Home
+      </button>
 
     </div>
 
     <h1 id="pageTitle">Spelling Bee</h1>
 
     <p id="pageDescription">
+      Select your round and start practicing!
+    </p>
+
+    <!-- ===== ROUND SELECTION ===== -->
+
+    <div class="round-grid" id="roundGrid"
+         role="group" aria-label="Select your round">
+
+      <!-- FIRST ROUND -->
+
+      <button
+        type="button"
+        class="round-card available selected"
+        data-round="1"
+        aria-pressed="true"
+      >
+
+        <span class="round-icon" aria-hidden="true">
+          🔓
+        </span>
+
+        <span class="round-name">
+          1st Round
+        </span>
+
+        <span class="round-status">
+          Available
+        </span>
+
+      </button>
+
+      <!-- SECOND ROUND -->
+
+      <button
+        type="button"
+        class="round-card locked"
+        data-round="2"
+        aria-pressed="false"
+        disabled
+      >
+
+        <span class="round-icon" aria-hidden="true">
+          🔒
+        </span>
+
+        <span class="round-name">
+          2nd Round
+        </span>
+
+        <span class="round-status">
+          Locked
+        </span>
+
+      </button>
+
+      <!-- THIRD ROUND -->
+
+      <button
+        type="button"
+        class="round-card locked"
+        data-round="3"
+        aria-pressed="false"
+        disabled
+      >
+
+        <span class="round-icon" aria-hidden="true">
+          🔒
+        </span>
+
+        <span class="round-name">
+          3rd Round
+        </span>
+
+        <span class="round-status">
+          Locked
+        </span>
+
+      </button>
+
+    </div>
+
+    <!-- ===== ROUND DIVIDER ===== -->
+
+    <div class="round-divider"></div>
+
+    <!-- ===== CURRENT ROUND ===== -->
+
+    <h2 id="roundTitle">
+      1st Round
+    </h2>
+
+    <p id="roundDescription">
       Click a button to hear the pronunciation or the spelling of each word.
     </p>
+
+    <!-- ===== PRACTICE CONTROLS ===== -->
 
     <div class="controls" id="practiceControls">
 
@@ -128,14 +228,24 @@
 
       <span id="speedValue">1x</span>
 
+      <!-- AUTOMATIC VOICE SELECTION -->
+
       <div class="voice-block" hidden>
-        <span class="voice-label" id="voiceLabel">🗣️ Voice:</span>
-        <select id="voiceSelect" aria-label="English female voice"></select>
+
+        <span class="voice-label" id="voiceLabel">
+          🗣️ Voice:
+        </span>
+
+        <select
+          id="voiceSelect"
+          aria-label="English female voice"
+        ></select>
+
       </div>
 
     </div>
 
-    <!-- Empty Word Lists -->
+    <!-- ===== EMPTY WORD LISTS ===== -->
 
     <div id="emptyMessage" hidden>
 
@@ -146,18 +256,20 @@
       </h2>
 
       <p id="comingSoonDescription">
-        The word list for this grade will be available soon.
+        The word list for this round will be available soon.
       </p>
 
     </div>
 
-    <!-- Word Cards -->
+    <!-- ===== WORD CARDS ===== -->
 
     <div class="word-grid" id="wordGrid"></div>
 
   </section>
 
-  <script src="script.js"></script>
+  <!-- ===== JAVASCRIPT ===== -->
+
+  <script src="script.js?v=4"></script>
 
 </body>
 </html>
