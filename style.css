@@ -252,387 +252,6 @@ input:focus-visible {
   color: var(--home-text);
 }
 
-/* ===== PRACTICE PAGE ===== */
-
-#practicePage {
-  width: 100%;
-  max-width: 1100px;
-
-  padding: 20px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  color: var(--text-color);
-}
-
-.practice-navigation {
-  width: 100%;
-
-  display: flex;
-  justify-content: flex-start;
-}
-
-#backButton {
-  background-color: var(--secondary-bg);
-  color: var(--text-color);
-
-  box-shadow: 0 2px 6px var(--shadow);
-}
-
-#backButton:hover {
-  background-color: #383838;
-  transform: translateX(-3px);
-}
-
-#pageTitle {
-  font-size: clamp(26px, 5vw, 42px);
-  color: var(--title-color);
-
-  margin: 20px 0 10px;
-}
-
-#pageDescription {
-  font-size: 15px;
-  color: #cccccc;
-
-  margin-bottom: 20px;
-}
-
-/* ===== PRACTICE CONTROLS ===== */
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-input[type="range"] {
-  width: clamp(120px, 25vw, 220px);
-  accent-color: #ffb727;
-
-  cursor: pointer;
-}
-
-#speedValue {
-  display: inline-block;
-  width: 4ch;
-
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.voice-block {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 8px;
-  white-space: nowrap;
-}
-
-#voiceSelect {
-  max-width: 240px;
-  height: 36px;
-
-  padding: 0 10px;
-
-  background-color: var(--secondary-bg);
-  color: var(--text-color);
-
-  border: 1px solid #555555;
-  border-radius: 6px;
-
-  font-family: inherit;
-  font-size: 13px;
-}
-
-/* ===== WORD GRID ===== */
-
-.word-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
-
-  gap: 15px;
-
-  width: 100%;
-  max-width: 1000px;
-
-  margin-top: 10px;
-}
-
-/* ===== WORD CARDS ===== */
-
-.word-card {
-  background-color: var(--card-bg);
-
-  border: 1px solid #303030;
-  border-radius: 12px;
-
-  box-shadow: 0 2px 6px var(--shadow);
-
-  padding: 14px;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-}
-
-/* ===== WORD ILLUSTRATIONS ===== */
-
-.word-image {
-  width: 100%;
-  max-width: 150px;
-  height: 130px;
-
-  object-fit: contain;
-
-  display: block;
-  margin: 0 auto;
-}
-
-/* ===== WORD LABELS ===== */
-
-.word-label {
-  font-size: clamp(16px, 3.2vw, 20px);
-  font-weight: 700;
-
-  color: var(--text-color);
-
-  text-transform: uppercase;
-  text-align: center;
-
-  overflow-wrap: anywhere;
-}
-
-/* ===== SAY AND SPELL BUTTONS ===== */
-
-.btn-say,
-.btn-spell {
-  background-color: var(--button-bg);
-  color: var(--button-text);
-}
-
-.btn-say:hover,
-.btn-spell:hover {
-  background-color: var(--button-hover);
-}
-
-/* ===== COMING SOON ===== */
-
-#emptyMessage {
-  background-color: var(--card-bg);
-
-  width: 100%;
-  max-width: 500px;
-
-  padding: 35px 20px;
-
-  border: 1px solid #303030;
-  border-radius: 20px;
-
-  box-shadow: 0 4px 12px var(--shadow);
-
-  text-align: center;
-  margin: 20px 0;
-}
-
-.empty-bee {
-  font-size: 70px;
-}
-
-#comingSoonTitle {
-  font-size: 28px;
-  color: var(--title-color);
-}
-
-#comingSoonDescription {
-  font-size: 15px;
-  color: #cccccc;
-}
-
-/* ===== TABLETS AND MOBILE ===== */
-
-@media (max-width: 768px) {
-
-  #homePage {
-    padding: 15px;
-  }
-
-  .grade-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    max-width: 500px;
-    gap: 12px;
-  }
-
-  .grade-card {
-    padding: 15px 10px;
-  }
-
-  .grade-number {
-    font-size: 36px;
-  }
-
-  .grade-label {
-    font-size: 18px;
-  }
-
-  .bee-logo {
-    font-size: 48px;
-  }
-
-  #homeDescription {
-    font-size: 13px;
-    margin-bottom: 15px;
-  }
-
-}
-
-/* ===== SMALL MOBILE DEVICES ===== */
-
-@media (max-width: 480px) {
-
-  #practicePage {
-    padding: 15px;
-  }
-
-  .grade-action {
-    font-size: 12px;
-  }
-
-  .word-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-  }
-
-  .word-card {
-    padding: 10px;
-  }
-
-  .word-image {
-    height: 110px;
-  }
-
-  .controls {
-    gap: 8px;
-  }
-
-  #voiceSelect {
-    max-width: 200px;
-  }
-
-}
-
-/* ===== SMALLER SCREEN HEIGHT ===== */
-
-/* ===== SMALLER SCREEN HEIGHT ===== */
-
-@media (max-height: 650px) {
-
-  #homePage {
-    padding: 15px 20px;
-  }
-
-  .bee-logo {
-    font-size: 65px;
-    margin: 10px 0;
-  }
-
-  .home-title {
-    font-size: 48px;
-    margin: 8px 0;
-  }
-
-  #homeSubtitle {
-    font-size: 24px;
-    margin: 8px 0;
-  }
-
-  #homeDescription {
-    font-size: 15px;
-    margin: 10px 0 20px;
-  }
-
-  .grade-card {
-    padding: 25px 15px;
-    gap: 6px;
-  }
-
-  .grade-number {
-    font-size: 44px;
-  }
-
-  .grade-label {
-    font-size: 20px;
-  }
-
-  .grade-action {
-    margin-top: 10px;
-    padding: 12px 5px;
-  }
-
-  .home-footer {
-    margin-top: 20px;
-    font-size: 13px;
-  }
-
-}
-
-/* ===== VERY SMALL SCREENS ===== */
-
-@media (max-height: 650px) and (max-width: 768px) {
-
-  .bee-logo {
-    font-size: 42px;
-  }
-
-  .home-title {
-    font-size: 30px;
-  }
-
-  #homeSubtitle {
-    font-size: 18px;
-  }
-
-  .grade-card {
-    padding: 12px 10px;
-  }
-
-  .grade-number {
-    font-size: 34px;
-  }
-
-  .grade-action {
-    padding: 8px 5px;
-  }
-
-}
-
-/* ===== ACCESSIBILITY ===== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  * {
-    transition: none !important;
-  }
-
-}
-
 /* ========================================
    FLYING BEES
 ======================================== */
@@ -647,16 +266,12 @@ input[type="range"] {
   z-index: 0;
 }
 
-/* Keep content above flying bees */
-
 .home-header,
 .grade-grid,
 .home-footer {
   position: relative;
   z-index: 1;
 }
-
-/* Bee appearance */
 
 .flying-bee {
   position: absolute;
@@ -740,7 +355,7 @@ input[type="range"] {
   animation-delay: -15s;
 }
 
-/* Flying towards the left */
+/* ===== FLY LEFT ===== */
 
 @keyframes flyLeft {
 
@@ -768,7 +383,7 @@ input[type="range"] {
 
 }
 
-/* Flying towards the right */
+/* ===== FLY RIGHT ===== */
 
 @keyframes flyRight {
 
@@ -796,60 +411,303 @@ input[type="range"] {
 
 }
 
-/* Mobile devices */
-
-@media (max-width: 768px) {
-
-  .flying-bee {
-    width: 38px;
-  }
-
-  .bee-3,
-  .bee-4,
-  .bee-5,
-  .bee-6 {
-    display: none;
-  }
-
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .flying-bees {
-    display: none;
-  }
-
-}
-
 /* ========================================
-   PRACTICE PAGE - BEE THEME
+   PRACTICE PAGE
 ======================================== */
 
-/* Page Background */
-
 #practicePage {
+  width: 100%;
+  max-width: 1100px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
   color: #f0f0f0;
 }
 
-#pageTitle {
-  color: #ffb727;
-}
+.practice-navigation {
+  width: 100%;
 
-/* Back to Home Button */
+  display: flex;
+  justify-content: flex-start;
+}
 
 #backButton {
   background-color: #ffb727;
   color: #191919;
+
   border-radius: 12px;
+
+  box-shadow: 0 2px 6px var(--shadow);
 }
 
 #backButton:hover {
   background-color: #ffdd55;
+  transform: translateX(-3px);
 }
 
-/* Word Cards */
+#pageTitle {
+  font-size: clamp(26px, 5vw, 42px);
+  color: #ffb727;
+
+  margin: 20px 0 10px;
+}
+
+#pageDescription {
+  font-size: 15px;
+  color: #cccccc;
+
+  margin-bottom: 20px;
+}
+
+/* ========================================
+   ROUND SELECTION
+======================================== */
+
+.round-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+
+  width: 100%;
+  max-width: 750px;
+
+  margin: 10px 0 20px;
+}
+
+/* ===== ROUND CARDS ===== */
+
+.round-card {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 20px 12px;
+
+  min-height: 145px;
+
+  border: 3px solid transparent;
+  border-radius: 18px;
+
+  box-shadow: 0 4px 10px var(--shadow);
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* ===== ROUND ICON ===== */
+
+.round-icon {
+  display: block;
+
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+/* ===== ROUND NAME ===== */
+
+.round-name {
+  font-size: clamp(15px, 3vw, 22px);
+  font-weight: 700;
+
+  text-align: center;
+}
+
+/* ===== ROUND STATUS ===== */
+
+.round-status {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ===== AVAILABLE ROUND ===== */
+
+.round-card.available {
+  background-color: #ffb727;
+  color: #191919;
+
+  border-color: #ffb727;
+
+  cursor: pointer;
+}
+
+.round-card.available:hover {
+  background-color: #ffcc00;
+  border-color: #ffcc00;
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 6px 15px var(--shadow);
+}
+
+/* ===== SELECTED ROUND ===== */
+
+.round-card.available.selected {
+  border-color: #fff8e7;
+
+  box-shadow:
+    0 0 0 2px #ffb727,
+    0 4px 12px var(--shadow);
+}
+
+.round-card.available.selected:hover {
+  border-color: #fff8e7;
+}
+
+/* ===== LOCKED ROUND ===== */
+
+.round-card.locked,
+.round-card:disabled {
+  background-color: #292929;
+  color: #999999;
+
+  border-color: #444444;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.round-card.locked .round-icon {
+  filter: grayscale(100%);
+  opacity: 0.65;
+}
+
+.round-card.locked .round-status {
+  color: #999999;
+}
+
+.round-card.locked:hover,
+.round-card:disabled:hover {
+  background-color: #292929;
+  border-color: #444444;
+
+  transform: none;
+}
+
+/* ===== ROUND DIVIDER ===== */
+
+.round-divider {
+  width: 100%;
+  max-width: 1000px;
+
+  height: 1px;
+
+  background-color: #383838;
+
+  margin: 10px 0 20px;
+}
+
+/* ===== CURRENT ROUND TITLE ===== */
+
+#roundTitle {
+  color: #ffb727;
+
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+
+  margin: 0 0 8px;
+}
+
+#roundDescription {
+  font-size: 15px;
+  color: #cccccc;
+
+  margin: 5px 0 20px;
+}
+
+/* ========================================
+   PRACTICE CONTROLS
+======================================== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+input[type="range"] {
+  width: clamp(120px, 25vw, 220px);
+
+  accent-color: #ffb727;
+
+  cursor: pointer;
+}
+
+#speedValue {
+  display: inline-block;
+  width: 4ch;
+
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+
+  color: #ffcc00;
+  font-weight: 600;
+}
+
+/* ===== VOICE SELECTION ===== */
+
+.voice-block {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+  white-space: nowrap;
+}
+
+#voiceSelect {
+  max-width: 240px;
+  height: 36px;
+
+  padding: 0 10px;
+
+  background-color: #292929;
+  color: #ffffff;
+
+  border: 1px solid #ffb727;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* ========================================
+   WORD GRID
+======================================== */
+
+.word-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(clamp(120px, 22vw, 180px), 1fr));
+
+  gap: 15px;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin-top: 10px;
+}
+
+/* ===== WORD CARDS ===== */
 
 .word-card {
   background-color: #ffb727;
@@ -858,6 +716,13 @@ input[type="range"] {
   border-radius: 20px;
 
   padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
   gap: 8px;
 
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
@@ -869,10 +734,11 @@ input[type="range"] {
 
 .word-card:hover {
   transform: translateY(-3px);
+
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45);
 }
 
-/* Illustration Area */
+/* ===== WORD ILLUSTRATIONS ===== */
 
 .word-image {
   background-color: #fff8e7;
@@ -886,10 +752,12 @@ input[type="range"] {
   border-radius: 12px 12px 0 0;
 
   object-fit: contain;
+
+  display: block;
   margin: 0;
 }
 
-/* Word Labels */
+/* ===== WORD LABELS ===== */
 
 .word-label {
   background-color: #fff8e7;
@@ -903,22 +771,25 @@ input[type="range"] {
   font-size: clamp(16px, 3vw, 20px);
   font-weight: 700;
 
+  text-transform: uppercase;
   text-align: center;
+
+  overflow-wrap: anywhere;
 }
 
-/* Connect Illustration and Word */
+/* ===== CONNECT IMAGE AND LABEL ===== */
 
 .word-image + .word-label {
   margin-top: -8px;
 }
 
-/* Words Without Illustrations */
+/* ===== WORDS WITHOUT ILLUSTRATIONS ===== */
 
 .word-label:first-child {
   border-radius: 12px;
 }
 
-/* Say Button */
+/* ===== SAY BUTTON ===== */
 
 .btn-say {
   background-color: #ffdd55;
@@ -934,7 +805,7 @@ input[type="range"] {
   background-color: #ffe680;
 }
 
-/* Spell Button */
+/* ===== SPELL BUTTON ===== */
 
 .btn-spell {
   background-color: #191919;
@@ -950,37 +821,171 @@ input[type="range"] {
   background-color: #383838;
 }
 
-/* Spelling Speed */
-
-input[type="range"] {
-  accent-color: #ffb727;
-}
-
-#speedValue {
-  color: #ffcc00;
-  font-weight: 600;
-}
-
-/* Voice Selection */
-
-#voiceSelect {
-  background-color: #292929;
-  color: #ffffff;
-
-  border: 1px solid #ffb727;
-  border-radius: 8px;
-}
-
-/* Coming Soon Card */
+/* ========================================
+   COMING SOON
+======================================== */
 
 #emptyMessage {
+  background-color: var(--card-bg);
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 35px 20px;
+
   border: 2px solid #ffb727;
   border-radius: 20px;
+
+  box-shadow: 0 4px 12px var(--shadow);
+
+  text-align: center;
+  margin: 20px 0;
 }
 
-/* Mobile Responsiveness */
+.empty-bee {
+  font-size: 70px;
+}
+
+#comingSoonTitle {
+  font-size: 28px;
+  color: var(--title-color);
+}
+
+#comingSoonDescription {
+  font-size: 15px;
+  color: #cccccc;
+}
+
+/* ========================================
+   TABLETS AND MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #homePage {
+    padding: 15px;
+  }
+
+  .grade-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    max-width: 500px;
+    gap: 12px;
+  }
+
+  .grade-card {
+    padding: 15px 10px;
+  }
+
+  .grade-number {
+    font-size: 36px;
+  }
+
+  .grade-label {
+    font-size: 18px;
+  }
+
+  .bee-logo {
+    font-size: 48px;
+  }
+
+  #homeDescription {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  /* Flying Bees */
+
+  .flying-bee {
+    width: 38px;
+  }
+
+  .bee-3,
+  .bee-4,
+  .bee-5,
+  .bee-6 {
+    display: none;
+  }
+
+  /* Round Selection */
+
+  .round-grid {
+    gap: 10px;
+  }
+
+  .round-card {
+    min-height: 120px;
+    padding: 15px 8px;
+  }
+
+  .round-icon {
+    font-size: 30px;
+  }
+
+  .round-name {
+    font-size: 18px;
+  }
+
+  .round-status {
+    font-size: 12px;
+  }
+
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
 
 @media (max-width: 480px) {
+
+  #practicePage {
+    padding: 15px;
+  }
+
+  .grade-action {
+    font-size: 12px;
+  }
+
+  /* Round Selection */
+
+  .round-grid {
+    gap: 8px;
+  }
+
+  .round-card {
+    min-height: 105px;
+
+    padding: 12px 4px;
+
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .round-icon {
+    font-size: 26px;
+  }
+
+  .round-name {
+    font-size: 14px;
+  }
+
+  .round-status {
+    font-size: 11px;
+  }
+
+  #roundDescription {
+    font-size: 13px;
+  }
+
+  /* Word Grid */
+
+  .word-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
 
   .word-card {
     padding: 8px;
@@ -1002,4 +1007,115 @@ input[type="range"] {
     padding: 10px 5px;
   }
 
+  .controls {
+    gap: 8px;
+  }
+
+  #voiceSelect {
+    max-width: 200px;
+  }
+
 }
+
+/* ========================================
+   SMALLER SCREEN HEIGHT
+======================================== */
+
+@media (max-height: 650px) {
+
+  #homePage {
+    padding: 15px 20px;
+  }
+
+  .bee-logo {
+    font-size: 65px;
+    margin: 10px 0;
+  }
+
+  .home-title {
+    font-size: 48px;
+    margin: 8px 0;
+  }
+
+  #homeSubtitle {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+
+  #homeDescription {
+    font-size: 15px;
+    margin: 10px 0 20px;
+  }
+
+  .grade-card {
+    padding: 25px 15px;
+    gap: 6px;
+  }
+
+  .grade-number {
+    font-size: 44px;
+  }
+
+  .grade-label {
+    font-size: 20px;
+  }
+
+  .grade-action {
+    margin-top: 10px;
+    padding: 12px 5px;
+  }
+
+  .home-footer {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+}
+
+/* ===== VERY SMALL SCREENS ===== */
+
+@media (max-height: 650px) and (max-width: 768px) {
+
+  .bee-logo {
+    font-size: 42px;
+  }
+
+  .home-title {
+    font-size: 30px;
+  }
+
+  #homeSubtitle {
+    font-size: 18px;
+  }
+
+  .grade-card {
+    padding: 12px 10px;
+  }
+
+  .grade-number {
+    font-size: 34px;
+  }
+
+  .grade-action {
+    padding: 8px 5px;
+  }
+
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    transition: none !important;
+  }
+
+  .flying-bees {
+    display: none;
+  }
+
+}
+
+/* ===== END OF STYLESHEET ===== */
