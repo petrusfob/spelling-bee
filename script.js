@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var unlockedRounds = {
 
     2: 1, // 2nd Grade
-    3: 3, // 3rd Grade
+    3: 1, // 3rd Grade
     4: 1, // 4th Grade
     5: 1  // 5th Grade
 
@@ -1614,5 +1614,171 @@ document.addEventListener('DOMContentLoaded', function () {
     goHome();
 
   }
+
+  /* ===== FIREBASE AND TEACHER ACCESS ===== */
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCHZyHBto3_jkAmX4vOHg2agAb9Gg-TyC4',
+    authDomain: 'jpi-spelling-bee.firebaseapp.com',
+    projectId: 'jpi-spelling-bee',
+    storageBucket: 'jpi-spelling-bee.firebasestorage.app',
+    messagingSenderId: '456819219398',
+    appId: '1:456819219398:web:0d22c4ab41f16b743070c7'
+  };
+  const sdk = 'https://www.gstatic.com/firebasejs/13.5.0/';
+  const adminUID = 'bP7sLgaRhremJANxPKgdkxQWqbu1';
+  const adminEmail = 'jpi.spellingbee@gmail.com.br';
+  const $ = id => document.getElementById(id);
+  const panel = $('teacherPanel'), overlay = $('teacherOverlay');
+  const access = $('teacherAccessButton'), close = $('closeTeacherPanel');
+  const login = $('teacherLogin'), dashboard = $('teacherDashboard');
+  const form = $('teacherLoginForm'), username = $('teacherUsername');
+  const password = $('teacherPassword'), loginButton = $('teacherLoginButton');
+  const save = $('saveTeacherChanges'), logout = $('teacherLogout');
+  const cards = document.querySelectorAll('.teacher-round-card');
+  const grades = [2, 3, 4, 5];
+  let app, dbApi, roundsRef, authApi, auth, ready = false, busy = false;
+  let draft = {}, dirty = new Set(), authLoading;
+  function message(id, text, error = false) {
+    const el = $(id);
+    el.textContent = text;
+    el.hidden = !text;
+    el.classList.toggle('error', error);
+  }
+  function renderTeacher() {
+    cards.forEach(card => {
+      const grade = Number(card.dataset.grade), round = Number(card.dataset.round);
+      const available = round <= (draft[grade] || 1);
+      card.classList.toggle('available', available);
+      card.classList.toggle('locked', !available);
+      card.setAttribute('aria-pressed', String(available));
+      card.querySelector('.teacher-round-icon').textContent = available ? (round === 3 ? '🏆' : '🔓') : '🔒';
+      card.querySelector('.teacher-round-status').textContent = available ? 'Available' : 'Locked';
+      card.disabled = !ready || busy;
+    });
+    save.disabled = !ready || busy || !dirty.size;
+    logout.disabled = busy;
+  }
+  function showAccount(user) {
+    const allowed = user && user.uid === adminUID;
+    login.hidden = !!allowed;
+    dashboard.hidden = !allowed;
+    dirty.clear();
+    draft = {...unlockedRounds};
+    renderTeacher();
+    if (allowed && !ready) message('teacherSaveMessage', 'Waiting for Firebase connection...', true);
+  }
+  const appPromise = import(sdk + 'firebase-app.js').then(api => {
+    app = api.initializeApp(firebaseConfig);
+    return app;
+  });
+  function loadAuth() {
+    if (!authLoading) authLoading = Promise.all([appPromise, import(sdk + 'firebase-auth.js')]).then(async ([a, api]) => {
+      authApi = api;
+      auth = api.initializeAuth(a, {persistence: api.inMemoryPersistence});
+      api.onAuthStateChanged(auth, showAccount);
+    }).catch(error => { authLoading = null; throw error; });
+    return authLoading;
+  }
+  access.addEventListener('click', () => {
+    panel.hidden = overlay.hidden = false;
+    access.setAttribute('aria-expanded', 'true');
+    homePage.inert = true;
+    document.body.classList.add('teacher-panel-open');
+    close.focus();
+  });
+  function closePanel() {
+    panel.hidden = overlay.hidden = true;
+    homePage.inert = false;
+    access.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('teacher-panel-open');
+    password.value = '';
+    access.focus();
+  }
+  close.addEventListener('click', closePanel);
+  overlay.addEventListener('click', closePanel);
+  document.addEventListener('keydown', event => {
+    if (panel.hidden) return;
+    if (event.key === 'Escape') closePanel();
+    if (event.key === 'Tab') {
+      const items = [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled)')].filter(el => el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (loginButton.disabled) return;
+    message('teacherLoginError', '');
+    if (username.value.trim() !== 'admin') { message('teacherLoginError', 'Invalid username or password.', true); return; }
+    loginButton.disabled = true;
+    const secret = password.value;
+    try {
+      await loadAuth();
+      const result = await authApi.signInWithEmailAndPassword(auth, adminEmail, secret);
+      if (result.user.uid !== adminUID) { await authApi.signOut(auth); throw new Error('Unauthorized'); }
+    } catch (error) {
+      message('teacherLoginError', 'Unable to sign in. Check your credentials and connection.', true);
+    } finally { password.value = ''; loginButton.disabled = false; }
+  });
+  cards.forEach(card => card.addEventListener('click', () => {
+    if (!ready || busy || auth?.currentUser?.uid !== adminUID) return;
+    const grade = Number(card.dataset.grade);
+    draft[grade] = Number(card.dataset.round);
+    if (draft[grade] === unlockedRounds[grade]) dirty.delete(grade); else dirty.add(grade);
+    message('teacherSaveMessage', '');
+    renderTeacher();
+  }));
+  save.addEventListener('click', async () => {
+    if (!ready || busy || !dirty.size || auth?.currentUser?.uid !== adminUID) return;
+    busy = true;
+    renderTeacher();
+    const changes = {};
+    dirty.forEach(grade => { changes['grade' + grade] = draft[grade]; });
+    try {
+      await dbApi.updateDoc(roundsRef, changes);
+      dirty.clear();
+      message('teacherSaveMessage', 'Changes saved successfully!');
+    } catch (error) { message('teacherSaveMessage', 'Could not save changes. Please try again.', true); }
+    finally { busy = false; renderTeacher(); }
+  });
+  logout.addEventListener('click', async () => {
+    if (busy || !auth) return;
+    try { await authApi.signOut(auth); form.reset(); message('teacherSaveMessage', ''); }
+    catch (error) { message('teacherSaveMessage', 'Logout failed. Please try again.', true); }
+  });
+  function syncFailure(error) {
+    ready = false;
+    renderTeacher();
+    message('teacherSaveMessage', 'Firebase connection unavailable.', true);
+    console.warn('Round synchronization:', error);
+  }
+  let restorePending = true;
+  gradeButtons.forEach(button => button.addEventListener('click', () => { restorePending = false; }));
+  backButton.addEventListener('click', () => { restorePending = false; });
+  roundButtons.forEach(button => button.addEventListener('click', () => { restorePending = false; }));
+  Promise.all([appPromise, import(sdk + 'firebase-firestore.js')]).then(([a, api]) => {
+    dbApi = api;
+    roundsRef = api.doc(api.getFirestore(a), 'settings', 'rounds');
+    api.onSnapshot(roundsRef, {includeMetadataChanges: true}, snapshot => {
+      if (snapshot.metadata.hasPendingWrites) return;
+      if (snapshot.metadata.fromCache) { ready = false; renderTeacher(); return; }
+      const data = snapshot.data();
+      if (!data || !grades.every(g => Number.isInteger(data['grade' + g]) && data['grade' + g] >= 1 && data['grade' + g] <= 3)) { syncFailure('Invalid round settings'); return; }
+      grades.forEach(g => {
+        unlockedRounds[g] = data['grade' + g];
+        if (!dirty.has(g)) draft[g] = unlockedRounds[g];
+      });
+      ready = true;
+      if (currentGrade !== null) {
+        if (restorePending && currentGrade === savedGrade && isRoundUnlocked(currentGrade, savedRound)) openRound(savedRound);
+        else if (!isRoundUnlocked(currentGrade, currentRound)) openRound(1);
+        else updateRoundButtons();
+      }
+      restorePending = false;
+      renderTeacher();
+      if ($('teacherSaveMessage').textContent === 'Waiting for Firebase connection...') message('teacherSaveMessage', '');
+    }, syncFailure);
+  }).catch(syncFailure);
 
 });
