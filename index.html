@@ -6,7 +6,7 @@
   <title>Spelling Bee – JPI</title>
 
   <link rel="icon" type="image/webp" href="images/bee.webp">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body class="home-active">
@@ -14,6 +14,18 @@
   <!-- ===== HOME PAGE ===== -->
 
   <section id="homePage">
+
+    <!-- ===== TEACHER'S ACCESS ===== -->
+
+    <button
+      type="button"
+      id="teacherAccessButton"
+      class="teacher-access-button"
+      aria-controls="teacherPanel"
+      aria-expanded="false"
+    >
+      ⚙️ Teacher's Access
+    </button>
 
     <!-- ===== FLYING BEES ===== -->
 
@@ -96,6 +108,344 @@
     </footer>
 
   </section>
+
+  <!-- ===== TEACHER PANEL OVERLAY ===== -->
+
+  <div
+    id="teacherOverlay"
+    class="teacher-overlay"
+    aria-hidden="true"
+    hidden
+  ></div>
+
+  <!-- ===== TEACHER SIDE PANEL ===== -->
+
+  <aside
+    id="teacherPanel"
+    class="teacher-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="teacherPanelTitle"
+    hidden
+  >
+
+    <!-- PANEL HEADER -->
+
+    <div class="teacher-panel-header">
+
+      <h2 id="teacherPanelTitle">
+        ⚙️ Teacher Panel
+      </h2>
+
+      <button
+        type="button"
+        id="closeTeacherPanel"
+        class="close-teacher-panel"
+        aria-label="Close teacher panel"
+      >
+        ✕
+      </button>
+
+    </div>
+
+    <!-- ===== TEACHER LOGIN ===== -->
+
+    <div id="teacherLogin" class="teacher-login">
+
+      <div class="teacher-lock-icon">
+        🔐
+      </div>
+
+      <h3>Restricted Access</h3>
+
+      <p>
+        Enter your teacher credentials.
+      </p>
+
+      <form id="teacherLoginForm">
+
+      <label for="teacherUsername">Username</label>
+
+        <input
+            type="text"
+            id="teacherUsername"
+            placeholder="Enter username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="teacherPassword">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="teacherPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="submit"
+          id="teacherLoginButton"
+        >
+          Unlock Panel
+        </button>
+
+        <p
+          id="teacherLoginError"
+          class="teacher-login-error"
+          role="alert"
+          hidden
+        ></p>
+
+      </form>
+
+    </div>
+
+    <!-- ===== ROUND MANAGEMENT ===== -->
+
+    <div
+      id="teacherDashboard"
+      class="teacher-dashboard"
+      hidden
+    >
+
+      <h3>Round Management</h3>
+
+      <p class="teacher-description">
+        Select the rounds available to your students.
+      </p>
+
+      <!-- ===== 2ND GRADE ===== -->
+
+      <div class="teacher-grade-block" data-grade="2">
+
+        <h4>2nd Grade</h4>
+
+        <div class="teacher-round-grid">
+
+          <button
+            type="button"
+            class="teacher-round-card available"
+            data-grade="2"
+            data-round="1"
+            aria-pressed="true"
+          >
+            <span class="teacher-round-icon">🔓</span>
+            <span class="teacher-round-name">1st Round</span>
+            <span class="teacher-round-status">Available</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="2"
+            data-round="2"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">2nd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="2"
+            data-round="3"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">3rd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ===== 3RD GRADE ===== -->
+
+      <div class="teacher-grade-block" data-grade="3">
+
+        <h4>3rd Grade</h4>
+
+        <div class="teacher-round-grid">
+
+          <button
+            type="button"
+            class="teacher-round-card available"
+            data-grade="3"
+            data-round="1"
+            aria-pressed="true"
+          >
+            <span class="teacher-round-icon">🔓</span>
+            <span class="teacher-round-name">1st Round</span>
+            <span class="teacher-round-status">Available</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="3"
+            data-round="2"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">2nd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="3"
+            data-round="3"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">3rd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ===== 4TH GRADE ===== -->
+
+      <div class="teacher-grade-block" data-grade="4">
+
+        <h4>4th Grade</h4>
+
+        <div class="teacher-round-grid">
+
+          <button
+            type="button"
+            class="teacher-round-card available"
+            data-grade="4"
+            data-round="1"
+            aria-pressed="true"
+          >
+            <span class="teacher-round-icon">🔓</span>
+            <span class="teacher-round-name">1st Round</span>
+            <span class="teacher-round-status">Available</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="4"
+            data-round="2"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">2nd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="4"
+            data-round="3"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">3rd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ===== 5TH GRADE ===== -->
+
+      <div class="teacher-grade-block" data-grade="5">
+
+        <h4>5th Grade</h4>
+
+        <div class="teacher-round-grid">
+
+          <button
+            type="button"
+            class="teacher-round-card available"
+            data-grade="5"
+            data-round="1"
+            aria-pressed="true"
+          >
+            <span class="teacher-round-icon">🔓</span>
+            <span class="teacher-round-name">1st Round</span>
+            <span class="teacher-round-status">Available</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="5"
+            data-round="2"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">2nd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+          <button
+            type="button"
+            class="teacher-round-card locked"
+            data-grade="5"
+            data-round="3"
+            aria-pressed="false"
+          >
+            <span class="teacher-round-icon">🔒</span>
+            <span class="teacher-round-name">3rd Round</span>
+            <span class="teacher-round-status">Locked</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ===== TEACHER ACTIONS ===== -->
+
+      <div class="teacher-actions">
+
+        <button
+          type="button"
+          id="saveTeacherChanges"
+          class="teacher-save-button"
+        >
+          💾 Save Changes
+        </button>
+
+        <p
+          id="teacherSaveMessage"
+          class="teacher-save-message"
+          role="status"
+          hidden
+        ></p>
+
+        <button
+          type="button"
+          id="teacherLogout"
+          class="teacher-logout-button"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+    <footer class="teacher-panel-footer">
+      International School • JPI
+    </footer>
+
+  </aside>
 
   <!-- ===== PRACTICE PAGE ===== -->
 
@@ -269,7 +619,7 @@
 
   <!-- ===== JAVASCRIPT ===== -->
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=6"></script>
 
 </body>
 </html>
